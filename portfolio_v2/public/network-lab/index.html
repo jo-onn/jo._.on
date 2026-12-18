@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>호텔로 배우는 네트워크 기초 · ipTIME 실습</title>
+<meta name="description" content="IP, DHCP, 게이트웨이, NAT, 공유기 추가, 포트 포워딩을 호텔 비유와 ipTIME 실습으로 배우는 자료">
+<style>
+:root{--bg:#f6f6f4;--panel:#fff;--ink:#1d1d1f;--sub:#6b6b72;--line:#dcdce1;--a:#2f6fde;--b:#1f9d55}
+@media (prefers-color-scheme: dark){:root{--bg:#131315;--panel:#1d1d21;--ink:#ececf0;--sub:#9b9ba4;--line:#34343b;--a:#6c9cff;--b:#4cc38a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:56px 22px 40px}
+h1{font-size:30px;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 28px;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,30,60,.12)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#fff;border-radius:6px;padding:3px 9px}
+.card h2{margin:12px 0 6px;font-size:21px}
+.card p{margin:0 0 12px;color:var(--sub);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.card .go{margin-top:14px;font-weight:800;font-size:14.5px}
+.flow{margin:28px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14.5px}
+.flow b{color:var(--a)}
+.foot{margin-top:26px;color:var(--sub);font-size:12.5px}
+.foot a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏨 호텔로 배우는 네트워크 기초</h1>
+  <p class="lead">공유기(ipTIME)는 호텔 프런트, IP는 객실 번호, 공인 IP는 호텔 주소예요. 개념은 그림으로 보고, 실습은 내 노트북 결과로 직접 확인해요.</p>
+  <div class="cards">
+    <a class="card" href="iptime-dhcp-gateway.html">
+      <span class="tag" style="background:var(--a)">개념</span>
+      <h2>📘 개념 페이지</h2>
+      <p>호텔 장면과 단계별 시뮬레이션으로 원리를 봐요.</p>
+      <ul>
+        <li>⓪ 기본 용어 · 호텔 장면 1~4부</li>
+        <li>① DHCP로 IP 받기 · ② 게이트웨이로 외부 연결</li>
+        <li>③ 공유기 추가 · ④ 포트 포워딩</li>
+      </ul>
+      <div class="go" style="color:var(--a)">개념 보러 가기 →</div>
+    </a>
+    <a class="card" href="iptime-lab.html">
+      <span class="tag" style="background:var(--b)">실습</span>
+      <h2>🧪 실습 페이지</h2>
+      <p>명령 결과를 붙여 넣으면 그림이 내 실제 값으로 바뀌어요. 결과는 브라우저 밖으로 나가지 않아요.</p>
+      <ul>
+        <li>① 내 객실 확인 (<code>ipconfig /all</code>)</li>
+        <li>② 체크아웃 → 체크인 (<code>/release</code> · <code>/renew</code>)</li>
+        <li>③ 114에 물어보기 · ④ 바깥 길 따라가기</li>
+      </ul>
+      <div class="go" style="color:var(--b)">실습하러 가기 →</div>
+    </a>
+  </div>
+  <div class="flow">추천 순서 · <b>개념 ⓪~②</b>로 원리 보기 → <b>실습 ①~④</b>로 내 노트북에서 확인 → <b>개념 ③④</b>로 공유기 추가 · 포트 포워딩</div>
+  <p class="foot">Windows 기준 명령어예요. 그림 속 숫자는 설명용 예시이고, 203.0.113.x · 198.51.100.x는 문서용 예약 주소예요. 글꼴: 나눔스퀘어(OFL). · <a href="../">홈으로</a></p>
+</div>
+</body>
+</html>
