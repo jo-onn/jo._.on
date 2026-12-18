@@ -3,305 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>02 실습 · 내 노트북으로 확인하기 · Network Lab</title>
+<title>실습 · 내 노트북으로 확인하기 · Network Lab</title>
 <script>try{var t=localStorage.getItem('nl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="nl.css">
 <style>
-.wrap{max-width:none;margin:0 auto;padding:12px 28px 50px}
-/* 머리말 */
-.head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:26px 4px 18px}
-h1{font-size:clamp(26px,2.6vw,36px);line-height:1.2;letter-spacing:-.025em;margin:10px 0 6px;font-weight:700;color:var(--ink)}
-.lead{color:var(--text);font-size:14.5px;margin:0;max-width:52em}
-.lead a{color:var(--accent)}
-.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.tabs{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
-.tab{border:0;background:transparent;color:var(--text);border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
-.tab i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--sub)}
-.tab:hover{color:var(--ink)}
-.tab.on{background:var(--glass-strong);color:var(--ink);box-shadow:var(--shadow)}
-.tab.on i{color:var(--accent)}
+body[data-tint=sky]{--t:var(--t-sky);--ti:var(--t-sky-ink)}
+body[data-tint=mint]{--t:var(--t-mint);--ti:var(--t-mint-ink)}
+body[data-tint=teal]{--t:var(--t-teal);--ti:var(--t-teal-ink)}
+body[data-tint=lilac]{--t:var(--t-lilac);--ti:var(--t-lilac-ink)}
+body[data-tint]{--accent:var(--ti);--accent-soft:color-mix(in oklab,var(--ti) 14%,transparent);--glow:color-mix(in oklab,var(--ti) 22%,transparent)}
+.wrap{max-width:1480px;margin:0 auto;padding:12px 24px 40px}
+@media (min-width:2000px){.wrap{max-width:1840px}}
+/* 레슨 탭 */
+.lbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 2px 14px}
+.ltabs{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.ltab{border:0;background:transparent;border-radius:999px;padding:6px 16px 6px 6px;font:inherit;font-size:13.5px;font-weight:650;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:9px}
+.ltab i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600}
+.ltab[data-tint=sky] i{background:var(--t-sky);color:var(--t-sky-ink)} .ltab[data-tint=mint] i{background:var(--t-mint);color:var(--t-mint-ink)}
+.ltab[data-tint=teal] i{background:var(--t-teal);color:var(--t-teal-ink)} .ltab[data-tint=lilac] i{background:var(--t-lilac);color:var(--t-lilac-ink)}
+.ltab:hover{color:var(--ink)} .ltab.on{background:var(--glass-strong);color:var(--ink);box-shadow:var(--shadow)}
 .sw{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
 .sw input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line-strong);position:relative;cursor:pointer;margin:0;transition:background .15s}
 .sw input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
-.sw input:checked{background:var(--accent)} .sw input:checked::after{left:16px}
-.mission{display:none}.mission.on{display:block}
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
-@media (min-width:1500px){
-  .duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);gap:18px;align-items:start}
-  .duo details.raw{margin-top:0}
-  .duo .out{max-height:none}
-}
-#vz-renew svg{max-width:760px;margin:0 auto}
-.duo > div:first-child > svg, .duo > div:first-child > div > svg{max-height:calc(100vh - 230px)}
-.side .legend{margin-top:0}
-#vz-dns svg{max-width:980px}
-@media (max-width:1000px){.layout{grid-template-columns:1fr}.banner{position:static!important;max-height:none!important}}
-/* 왼쪽 미션 배너 */
-.banner{position:sticky;top:84px;max-height:calc(100vh - 88px);overflow:auto;border-radius:20px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.banner .bh{padding:20px 20px 4px}
-.banner .bh .mno{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--accent);display:flex;align-items:center;gap:8px}
-.banner .bh .mno::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.banner .bh h2{margin:6px 0 6px;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
-.banner .bh .goal{color:var(--text);margin:0;font-size:13.5px}
-.banner .bb{padding:12px 20px 20px}
-.banner .bb h3{font-size:13.5px;color:var(--ink)}
-.stage{padding:18px 20px}
-.sth{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.sth h2{margin:0}
-.sth span{font-size:12.5px;color:var(--sub)}
-.kick{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--sub);text-transform:uppercase;margin-right:2px}
-/* 결과 읽는 법 표 */
-.readhow{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--glass-strong)}
-.readhow:empty{display:none}
-.rh-h{font-size:13px;font-weight:700;color:var(--ink);padding:12px 14px 10px}
-.rh{display:grid;grid-template-columns:30px minmax(110px,.9fr) minmax(130px,1fr) minmax(150px,1.2fr) minmax(170px,1.5fr);gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:13px;cursor:pointer;transition:background .12s}
-.rh.hd{cursor:default;font-size:11.5px;color:var(--sub);font-weight:600;background:transparent}
-.rh .n{width:22px;height:22px;border-radius:7px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-weight:600;display:grid;place-items:center;font-size:11.5px}
-.rh .v{font-family:var(--mono);font-weight:600;font-size:12.5px;color:var(--ink)}
-.rh .m{color:var(--sub);font-size:12.5px}
-.rh.off{opacity:.45}
-.rh.hot{background:var(--accent-soft)} .rh.hot .n{background:var(--accent);color:#fff}
-@media (max-width:760px){.rh{grid-template-columns:30px 1fr 1fr}.rh .m,.rh .k2{display:none}}
-details.raw{margin-top:12px}
-details.raw summary{cursor:pointer;font-weight:600;font-size:13px;margin-bottom:6px;color:var(--ink);list-style:none}
-details.raw summary::-webkit-details-marker{display:none}
-/* 그림 속 설명표 */
-.vz .callout{filter:drop-shadow(0 6px 10px rgba(38,52,62,.10))}
-.vz .callout rect.cb{fill:var(--panel);stroke:var(--line-strong);stroke-width:1}
-.vz .callout.hot rect.cb{stroke:var(--accent);stroke-width:2.2}
-.vz .callout .cn{fill:var(--ink)}
-.vz .callout.hot .cn{fill:var(--accent)}
-.vz .callout .cnum{fill:var(--bg)}
-.vz .callout.hot .cnum{fill:#fff}
-.vz .shell{opacity:.62}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
-.card{background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px}
-.card h2{font-size:18px;margin:0 0 6px;letter-spacing:-.015em;color:var(--ink)}
-.card h3{font-size:14px;margin:14px 0 6px}
-.goal{font-size:14px;margin:0 0 10px}
-.cmd{display:flex;align-items:center;gap:8px;background:var(--term);color:var(--term-ink);border-radius:12px;padding:10px 10px 10px 14px;font-family:var(--mono);font-size:13.5px;margin:6px 0}
+.sw input:checked{background:var(--ti)} .sw input:checked::after{left:16px}
+/* 레이아웃 */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:16px;align-items:start}
+@media (min-width:1700px){.lesson{grid-template-columns:minmax(0,1fr) 440px}}
+@media (max-width:1100px){.lesson{grid-template-columns:1fr}.side{position:static!important}}
+.stage{padding:22px 24px 18px;border-radius:28px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.crumb{font-family:var(--mono);font-size:11.5px;color:var(--sub)} .crumb b{color:var(--ti);font-weight:600}
+.lh h1{margin:4px 0 6px;font-size:clamp(26px,2.5vw,34px);letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;padding:5px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);box-shadow:var(--shadow)}
+.chip.t{background:var(--t);color:var(--ti);border-color:transparent}
+.ldesc{margin:0 0 12px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(var(--mc,5),minmax(0,1fr));gap:8px;margin-bottom:12px}
+.met{padding:9px 12px 8px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow);min-width:0;transition:border-color .25s,box-shadow .25s,background .25s}
+.met .ml{font-size:11px;color:var(--sub);font-weight:650;margin-bottom:1px}
+.met .mv{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.met.off .mv{color:var(--sub);font-weight:400}
+.met.cur{border-color:var(--ti);box-shadow:0 0 0 3px color-mix(in oklab,var(--ti) 16%,transparent),var(--shadow)}
+.met.cur .ml{color:var(--ti)}
+.met.chg{background:var(--chg-soft)} .met.chg .mv{color:var(--chg-ink)}
+.scene{position:relative;border-radius:20px;background:var(--glass-strong);border:1px solid var(--edge);padding:10px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow-x:auto}
+.scene::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px;opacity:.45;pointer-events:none}
+.scene svg{position:relative;width:100%;height:auto;max-height:max(420px,calc(100vh - 520px));display:block}
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:6px} .legend i{width:8px;height:8px;border-radius:50%}
+.iconbtn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--edge);background:var(--glass-strong);box-shadow:var(--shadow);color:var(--ink);cursor:pointer;font-size:15px}
+.stepper{margin-top:10px;padding:12px 16px 10px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.sp-h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink)} .sp-h span{font-family:var(--mono);font-weight:500;color:var(--sub);font-size:11.5px}
+.dots{display:flex;align-items:flex-start;margin-top:12px}
+.ds{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;cursor:pointer;border:0;background:none;padding:0;font:inherit}
+.ds::before{content:'';position:absolute;top:15px;left:-50%;right:50%;height:2px;background:var(--line-strong)}
+.ds:first-child::before{display:none}
+.ds.done::before,.ds.cur::before{background:var(--ti)}
+.ds b{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600;background:var(--panel);border:1.5px solid var(--line-strong);color:var(--sub);transition:transform .2s}
+.ds.done b{background:var(--t);border-color:var(--ti);color:var(--ti)}
+.ds.cur b{background:var(--ti);border-color:var(--ti);color:#fff;transform:scale(1.14);box-shadow:0 0 0 5px color-mix(in oklab,var(--ti) 18%,transparent)}
+.ds small{font-size:11px;color:var(--sub);text-align:center;line-height:1.3;max-width:110px;opacity:0}
+.ds.cur small{opacity:1;color:var(--ink);font-weight:650}
+.ds:hover b{border-color:var(--ti)}
+/* 오른쪽 */
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:84px;max-height:calc(100vh - 96px);overflow:auto;padding:2px 4px 8px;margin:-2px -4px}
+.card2{padding:18px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.sc-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.stag{font-family:var(--font);font-size:11px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--t);color:var(--ti)}
+#stepcard h2{margin:10px 0 10px;font-size:21px;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+#stepcard.in{animation:cin .35s ease}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}}
+.body{font-size:14px;line-height:1.7} .body p{margin:0 0 8px}
+.body code,.diff code{font-family:var(--mono);font-size:12.5px;background:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:6px;color:var(--ink);white-space:nowrap}
+.snip{margin:10px 0 4px;border-radius:14px;background:var(--term);padding:4px 0 8px;font-family:var(--mono);font-size:12px;color:var(--term-ink);overflow-x:auto}
+.snip-h{font-size:10px;color:#6f7780;padding:6px 14px 4px;letter-spacing:.04em}
+.sl{white-space:pre;padding:3px 14px;box-shadow:inset 2px 0 0 var(--ti);background:color-mix(in oklab,var(--ti) 12%,transparent);margin-top:2px}
+.sl .val{color:#fff;font-weight:600}
+.sl.chg{box-shadow:inset 2px 0 0 #f0b429;background:rgba(240,180,41,.12)} .sl.chg .val{color:#ffd77a}
+.diff{margin-top:12px} .dh{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.diff ul{list-style:none;margin:0;padding:0;font-size:13px}
+.diff li{display:flex;gap:8px;padding:2px 0;font-family:var(--mono);font-size:12px;color:var(--ink)} .diff li::before{content:'+';color:var(--ok);font-weight:700}
+.tip{margin-top:14px;display:flex;gap:11px;padding:12px 14px;border-radius:16px;background:var(--t);color:var(--ink);font-size:13px;line-height:1.6}
+.tic{flex:0 0 28px;height:28px;border-radius:9px;background:var(--glass-strong);display:grid;place-items:center;color:var(--ti)} .tic svg{width:16px;height:16px}
+.tl{display:block;font-size:11px;color:var(--ti);margin-bottom:1px}
+.navb{display:flex;gap:8px;margin-top:16px}
+.nb{border:1px solid var(--edge);background:var(--glass-strong);box-shadow:var(--shadow);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:10px}
+.nb:disabled{opacity:.4;cursor:default}
+.nb.next{flex:1;justify-content:space-between;background:var(--ti);border-color:var(--ti);color:#fff;text-align:left;box-shadow:0 10px 24px -12px var(--ti)}
+:root[data-theme=dark] .nb.next{color:#11141a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nb.next{color:#11141a}}
+.keys{margin-top:10px;font-size:11px;color:var(--sub)}
+kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:var(--glass-strong);color:var(--ink)}
+.card2 h3{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.learn{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:5px 0;color:var(--text)}
+.ck{flex:0 0 17px;height:17px;border-radius:5px;border:1.5px solid var(--line-strong);margin-top:2px;display:grid;place-items:center}
+.learn li.on{color:var(--ink)} .learn li.on .ck{background:var(--ti);border-color:var(--ti)}
+.learn li.on .ck::after{content:'';width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+/* 내 결과 */
+.mstate{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pill{font-size:11.5px;font-weight:650;padding:3px 10px;border-radius:999px;background:var(--muted);color:var(--text);border:1px solid var(--line)}
+.pill.mine{background:var(--chg-soft);color:var(--chg-ink);border-color:transparent}
+.cg{font-family:var(--mono);background:var(--chg);color:#2e2200;border-radius:999px;padding:2px 10px;font-size:10.5px;font-weight:600}
+.cg.same{background:var(--muted);color:var(--text)}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--term);color:var(--term-ink);border-radius:12px;padding:9px 9px 9px 14px;font-family:var(--mono);font-size:13px;margin:8px 0}
 .cmd::before{content:'>';color:#7ee0b1;font-weight:600}
 .cmd code{flex:1}
-.cmd button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#cfd3db;border-radius:999px;padding:4px 11px;font-family:var(--mono);font-size:11px;cursor:pointer}
-.cmd button:hover{background:rgba(255,255,255,.12)}
-.steps{margin:8px 0 6px;padding-left:20px;font-size:13.5px}
-.steps li::marker{font-family:var(--mono);color:var(--sub);font-size:12px}
+.cmd button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#cfd3db;border-radius:999px;padding:3px 11px;font-family:var(--mono);font-size:11px;cursor:pointer}
 .warn{background:rgba(217,130,43,.09);color:var(--text);border:1px solid rgba(217,130,43,.28);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:10px 0}
 .warn b{color:#b5621b}
-@media (prefers-color-scheme: dark){.warn b{color:#ffb36b}}
-textarea{width:100%;min-height:120px;resize:vertical;background:var(--term);color:var(--term-ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--mono);font-size:12px;line-height:1.5}
-textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-.btns{display:flex;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
-.btn{border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);border-radius:999px;padding:8px 15px;font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
-.btn:hover{transform:translateY(-1px)}
-.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 20px -10px var(--accent)}
-.msg{font-size:12.5px;color:var(--sub);margin-top:6px;min-height:18px}
-.msg.bad{color:var(--bad)}
-/* 터미널 결과 */
-.out{background:var(--term);color:#8b929b;border-radius:16px;padding:12px 0;font-family:var(--mono);font-size:12.5px;max-height:520px;overflow:auto;margin-top:8px;box-shadow:0 18px 40px -26px rgba(0,0,0,.6)}
+textarea{width:100%;min-height:130px;resize:vertical;background:var(--term);color:var(--term-ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--mono);font-size:12px;line-height:1.5}
+textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--ti)}
+.lbtns{display:flex;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.lbtn{border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;box-shadow:var(--shadow)}
+.lbtn.pri{background:var(--ti);color:#fff;border-color:var(--ti)}
+.msg{font-size:12.5px;color:var(--sub);margin-top:6px;min-height:18px} .msg.bad{color:var(--bad)}
+details.full{margin-top:10px} details.full summary{cursor:pointer;font-size:12.5px;font-weight:650;color:var(--ink)}
+/* 터미널 전체 (renderLines) */
+.out{background:var(--term);color:#8b929b;border-radius:14px;padding:10px 0;font-family:var(--mono);font-size:11.5px;max-height:360px;overflow:auto;margin-top:8px}
 .out:empty{display:none}
 .ln{white-space:pre;padding:1px 12px 1px 0;display:flex;gap:8px;align-items:center;opacity:.42}
-.ln .gt{width:32px;flex:0 0 32px;text-align:center}
-.ln .gt b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:#2a2f4f;color:#c3c8ff;font-family:var(--mono);font-size:10.5px;font-weight:600}
-.ln.k{opacity:1;background:rgba(140,156,245,.08);box-shadow:inset 2px 0 0 #8c9cf5}
-.ln.k .val{color:var(--term-val);font-weight:600}
+.ln .gt{width:28px;flex:0 0 28px;text-align:center}
+.ln .gt b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.08);color:#c9cfd5;font-size:10px;font-weight:600}
+.ln.k{opacity:1;color:var(--term-ink);background:rgba(255,255,255,.04);box-shadow:inset 2px 0 0 var(--ti)} .ln.k .val{color:#fff;font-weight:600}
 .ln.k.minor{background:none;box-shadow:none;opacity:.7}.ln.k.minor .val{color:inherit;font-weight:400}
-.ln.k.chg{background:rgba(240,180,41,.12);box-shadow:inset 2px 0 0 #f0b429}
-.ln.k.chg .val{color:#ffd77a}
-.ln .new{font-family:var(--mono);font-size:10px;font-weight:600;background:#f0b429;color:#2e2200;border-radius:999px;padding:1px 8px}
-.out.focus .ln:not(.k):not(.sk){display:none}
-.ln.sk{opacity:.55;font-size:11px;color:#6f7780;justify-content:flex-start}
-.ln.sk .tx{padding-left:6px}
-.rawbar{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
-.rawbar label{font-family:var(--mono);font-size:11px;color:var(--sub);display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:500}
-.rawbar input{accent-color:var(--accent)}
-/* 상태 줄 */
-.status{display:block;border-radius:12px;padding:9px 14px;font-size:13px;margin:4px 0 12px;background:var(--glass-strong);border:1px solid var(--edge);color:var(--text)}
-.status::before{content:'';display:inline-block;vertical-align:middle;margin:-2px 9px 0 0;width:7px;height:7px;border-radius:50%;background:var(--sub)}
-.status.mine{background:var(--chg-soft);border-color:transparent;color:var(--chg-ink)}
-.status.mine::before{background:var(--chg)}
-.status .cg{display:inline-block;margin:3px 0 3px 6px;font-family:var(--mono);background:var(--chg);color:#2e2200;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600}
-.rh.chg{background:var(--chg-soft)}
-.rh .v s{color:var(--sub);font-weight:500;margin-right:4px}
-.rh .tag{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10px;font-weight:600;background:var(--chg);color:#2e2200;border-radius:999px;padding:0 7px}
-@keyframes cpulse{0%,100%{opacity:1}50%{opacity:.35}}
-.vz .callout.chg rect.cb{stroke:var(--chg);stroke-width:2.2}
-.vz .callout.chg .nb{animation:cpulse 1.2s ease 3}
-.ln.k{color:var(--term-ink);cursor:pointer}
-.ln.k:hover,.ln.hot{background:rgba(140,156,245,.2)}
-.ln .chip{font-family:var(--font);font-size:11px;font-weight:600;background:rgba(255,255,255,.07);color:#c3c8ff;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.ln .tx{flex:0 1 auto}
+.ln.k.chg{background:rgba(240,180,41,.12);box-shadow:inset 2px 0 0 #f0b429} .ln.k.chg .val{color:#ffd77a}
+.ln .new{font-size:10px;font-weight:600;background:#f0b429;color:#2e2200;border-radius:999px;padding:0 7px}
+.ln.sk{opacity:.55;font-size:10.5px;color:#6f7780}
+.ln .chip{font-family:var(--font);font-size:10.5px;font-weight:600;background:rgba(255,255,255,.07);color:#cfd3db;border-radius:999px;padding:0 8px;white-space:nowrap;border:0;box-shadow:none}
 .ln .sp{flex:1}
-svg{width:100%;height:auto;display:block}
-svg text{font-family:var(--font)}
-svg text.mn{font-family:var(--mono)}
-.vz .node rect.box{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.2}
-.vz .hot rect.box,.vz .hot rect.chipbg,.vz .hot circle.box{stroke:var(--accent)!important;stroke-width:2.4!important}
-.vz .hot{filter:drop-shadow(0 0 8px var(--glow))}
-.vz [data-k]{cursor:pointer}
-.legend{list-style:none;font-size:13px;color:var(--text);margin:12px 0 0;padding:0}
-.legend li{margin:0;padding:7px 0 7px 18px;border-top:1px solid var(--line);position:relative}
-.legend li::before{content:'';position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--sub)}
-.legend b{color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
-.fact{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
-.fact .t{color:var(--sub);font-size:12px}
-.fact .v{font-weight:800;font-size:15px}
-.fact .a{font-size:12px;color:var(--pill-ink)}
-.fact.hot{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.cmp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:12px}
-.room{font-family:var(--mono);font-weight:600;font-size:18px;padding:5px 12px;border-radius:10px;background:var(--pill);color:var(--pill-ink)}
-.foot{font-family:var(--mono);font-size:11px;color:var(--sub);margin-top:22px;padding:0 6px}
-.play{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-@media (min-width:1500px){
-  body{font-size:15px}
-  .layout{grid-template-columns:clamp(340px,21vw,430px) minmax(0,1fr)}
-  .duo{grid-template-columns:minmax(0,1.5fr) minmax(420px,1fr)}
-  .banner .bh{padding:22px 22px 4px}
-  .banner .bh h2{font-size:22px}
-  .banner .bh .goal,.steps,.goal{font-size:14.5px}
-  .banner .bb{padding:14px 22px 22px}
-  .cmd{font-size:14.5px;padding:11px 11px 11px 15px}
-  .banner textarea{min-height:220px;font-size:12.5px}
-  .btn{font-size:12.5px;padding:9px 16px}
-  .msg{font-size:13.5px}
-  .sth h2,.play h2{font-size:20px}
-  .sth span{font-size:13.5px}
-  .status{font-size:14px;padding:10px 15px}
-  .out{font-size:13.5px}
-  .ln{padding-top:2px;padding-bottom:2px}
-  .ln .chip{font-size:11.5px}
-  .legend{font-size:14px}
-  .rh-h{font-size:12px;padding:13px 15px 10px}
-  .rh{font-size:14px;padding:10px 15px;grid-template-columns:34px minmax(150px,200px) minmax(190px,250px) minmax(230px,340px) minmax(0,1fr)}
-  .rh .v{font-size:13.5px}
-  .rh .m{font-size:13.5px}
-  .rh .n{width:24px;height:24px;font-size:12px}
-  .tab{font-size:14.5px;padding:9px 18px 9px 13px}
-}
-@media (min-width:2200px){ .wrap{max-width:2200px} }
+.out.focus .ln:not(.k):not(.sk){display:none}
+/* SVG */
+svg text{font-family:var(--font)} svg text.mn{font-family:var(--mono)}
+.scene .callout{filter:drop-shadow(0 6px 10px rgba(38,52,62,.10))}
+.scene .callout rect.cb{fill:var(--panel);stroke:var(--line-strong);stroke-width:1}
+.scene .callout.hot rect.cb{stroke:var(--ti);stroke-width:2.4}
+.scene .callout .cn{fill:var(--ink)} .scene .callout.hot .cn{fill:var(--ti)}
+.scene .callout .cnum{fill:var(--bg)} .scene .callout.hot .cnum{fill:#fff}
+.scene .callout.chg rect.cb{stroke:var(--chg);stroke-width:2.2}
+.scene .shell{opacity:.62}
+.scene .node rect.box{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.2}
+.scene .hot rect.box,.scene .hot rect.chipbg,.scene .hot circle.box{stroke:var(--ti)!important;stroke-width:2.4!important}
+.scene .hot{filter:drop-shadow(0 0 10px var(--glow))}
+.scene .hot.callout{animation:hl .5s ease}
+@keyframes hl{from{transform:translateY(4px);opacity:.3}}
+.scene .callout,.scene .node{transform-box:fill-box}
+.scene .pop{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.ds small{display:none}.scene{justify-content:flex-start}.scene svg{min-width:660px;max-height:none}.stage{padding:16px}}
 </style>
 </head>
-<body>
+<body data-tint="sky">
 <div class="wrap">
   <header class="hdr">
     <a class="logo" href="./"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16.4M12 11.5l5.4 4.9"/></svg></span><span><b>NETWORK LAB</b><small>호텔로 배우는 네트워크</small></span></a>
     <nav class="pillnav"><a href="./">홈</a><span class="sep"></span><a href="iptime-dhcp-gateway.html">개념</a><span class="sep"></span><a class="on" href="iptime-lab.html">실습</a></nav>
     <div class="tools"><a class="chipbtn" href="../">jo._.on ↗</a><button class="themebtn" type="button" aria-label="밝게/어둡게 전환"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
   </header>
-  <div class="head"><div>
-    <div class="eyebrow">02 · 실습 · ipTIME</div>
-    <h1>내 노트북으로 확인하기</h1>
-    <p class="lead">명령 결과를 붙여 넣으면 호텔 그림이 <b>내 실제 값</b>으로 바뀌어요. 붙여 넣은 내용은 이 브라우저 밖으로 나가지 않아요. 결과가 없으면 <b>샘플 결과</b>로 먼저 볼 수 있어요.</p>
-  </div></div>
-  <div class="bar">
-    <div class="tabs" id="tabs"></div>
+  <div class="lbar">
+    <div class="ltabs" id="ltabs"></div>
     <label class="sw" title="MAC 뒷자리 · 공인 IP · 컴퓨터 이름을 가려요">민감 정보 가리기 <input type="checkbox" id="mask" checked></label>
   </div>
-
-  <!-- ① ipconfig -->
-  <section class="mission" id="m-cfg">
-    <div class="layout">
-      <aside class="banner"><div class="bh"><div class="mno">MISSION 01</div><h2>내 객실 확인하기</h2><p class="goal">프런트(ipTIME)에게 받은 <b>객실 번호(IP)</b>, 호텔 번호, 프런트 위치, 114 안내 번호를 확인해요.</p></div>
-        <div class="bb"><div class="cmd"><code>ipconfig /all</code><button data-copy="ipconfig /all">복사</button></div>
-        <ol class="steps"><li>Windows 검색 → <b>cmd</b> 실행</li><li>위 명령 입력 → 결과 전체 복사 → 아래에 붙여 넣기</li></ol>
-        <textarea id="in-cfg" placeholder="여기에 ipconfig /all 결과를 붙여 넣으세요"></textarea>
-        <div class="btns"><button class="btn pri" data-run="cfg">그림으로 해석하기</button><button class="btn" data-sample="cfg">샘플 결과 넣기</button></div>
-        <div class="msg" id="msg-cfg"></div>
-        </div></aside>
-      <div class="card vz stage">
-        <div class="sth"><span class="kick">Figure</span><h2>내 호텔 그림</h2><span>그림 속 번호 1~7은 아래 "결과 읽는 법" 표의 번호와 짝이에요</span></div>
-        <div id="st-cfg"></div>
-        <div class="duo"><div><div id="vz-cfg"></div></div>
-        <details class="raw" open><summary><span class="rawbar"><span class="kick">Terminal</span>중요한 줄만 밝게 <label onclick="event.stopPropagation()"><input type="checkbox" checked data-focus="out-cfg"> 핵심 줄만 보기</label></span></summary><div class="out focus" id="out-cfg"></div></details></div>
-        <div class="readhow" id="facts-cfg"></div>
-        <ul class="legend"><li>그림 · 표 · 결과 줄 중 아무 곳에나 마우스를 올리면 <b>짝이 되는 곳이 같이 강조</b>돼요.</li></ul>
-      
-        
+  <div class="lesson">
+    <section class="stage">
+      <div class="lh"><div><div class="crumb" id="crumb"></div><h1 id="ltitle"></h1></div><div class="chips" id="lchips"></div></div>
+      <p class="ldesc" id="ldesc"></p>
+      <div class="metrics" id="metrics"></div>
+      <div class="scene" id="scene"></div>
+      <div class="sfoot"><div class="legend" id="legend"></div><button class="iconbtn" id="replay" title="다시 보기 (R)">↻</button></div>
+      <div class="stepper"><div class="sp-h">이 레슨에서 <span id="sp-count"></span></div><div class="dots" id="dots"></div></div>
+    </section>
+    <aside class="side">
+      <div class="card2" id="stepcard"></div>
+      <div class="card2"><h3>배울 내용</h3><ul class="learn" id="learn"></ul></div>
+      <div class="card2" id="mine">
+        <h3>내 결과로 보기</h3>
+        <div class="mstate" id="mine-state"></div>
+        <div id="mine-cmds"></div>
+        <textarea id="in" spellcheck="false"></textarea>
+        <div class="lbtns"><button class="lbtn pri" id="run">내 결과로 그리기</button><button class="lbtn" id="reset">샘플로 되돌리기</button></div>
+        <div class="msg" id="msg"></div>
+        <details class="full"><summary>전체 터미널 결과 보기</summary><div class="out focus" id="fullout"></div></details>
       </div>
-    </div>
-  </section>
-
-  <!-- ② release/renew -->
-  <section class="mission" id="m-renew">
-    <div class="layout">
-      <aside class="banner"><div class="bh"><div class="mno">MISSION 02</div><h2>체크아웃했다가 다시 체크인하기</h2><p class="goal">방 열쇠(IP)를 반납했다가 다시 받으면서, <b>DHCP 4단계(DORA)</b>가 실제로 일어나는 걸 확인해요.</p></div>
-        <div class="bb"><div class="cmd"><code>ipconfig /release</code><button data-copy="ipconfig /release">복사</button></div>
-        <div class="cmd"><code>ipconfig /renew</code><button data-copy="ipconfig /renew">복사</button></div>
-        <div class="warn"><b>/release 순간 인터넷이 끊겨요.</b> 화상회의·화면 공유 중이면 공유가 끊길 수 있어요. 발표에서는 오른쪽 애니메이션으로 보여 주고, 직접 실행은 미리 해 둔 결과로 대체하는 걸 추천해요.</div>
-        <h3>다시 받은 뒤 결과 비교 (선택)</h3>
-        <p class="goal" style="font-size:13px;color:var(--sub)">/renew 후 <code>ipconfig</code> 결과를 붙여 넣으면 미션 01에서 본 방 번호와 비교해요.</p>
-        <textarea id="in-renew" placeholder="/renew 후 ipconfig 결과"></textarea>
-        <div class="btns"><button class="btn pri" data-run="renew">비교하기</button><button class="btn" data-sample="renew">샘플 결과 넣기</button></div>
-        <div class="msg" id="msg-renew"></div>
-        </div></aside>
-      <div class="card vz stage">
-        <div class="play"><span class="kick">Animation</span><h2 style="margin:0">체크아웃 → 체크인</h2><span style="flex:1"></span><button class="btn pri" id="play-renew">▶ 다시 재생</button></div>
-        <div class="duo"><div id="vz-renew"></div><div class="side">
-        <ul class="legend">
-          <li><b>/release</b> = 열쇠 반납 (DHCP Release) → 방 번호가 사라져요.</li>
-          <li><b>/renew</b> = 다시 체크인 → Discover · Offer · Request · ACK 4단계.</li>
-          <li>대부분 <b>같은 방 번호</b>를 다시 받아요. 프런트가 얼굴(MAC)을 기억하고 있기 때문이에요.</li>
-        </ul>
-      
-        <div id="cmp-renew"></div>
-      </div></div></div>
-    </div>
-  </section>
-
-  <!-- ④ nslookup -->
-  <section class="mission" id="m-dns">
-    <div class="layout">
-      <aside class="banner"><div class="bh"><div class="mno">MISSION 03</div><h2>114에 가게 주소 물어보기</h2><p class="goal">가게 이름(도메인)을 말하면 114 안내(DNS)가 <b>번지(IP)</b>를 알려 줘요.</p></div>
-        <div class="bb"><div class="cmd"><code>nslookup google.com</code><button data-copy="nslookup google.com">복사</button></div>
-        <textarea id="in-dns" placeholder="nslookup 결과를 붙여 넣으세요"></textarea>
-        <div class="btns"><button class="btn pri" data-run="dns">그림으로 해석하기</button><button class="btn" data-sample="dns">샘플 결과 넣기</button></div>
-        <div class="msg" id="msg-dns"></div>
-        </div></aside>
-      <div class="card vz stage">
-        <div class="sth"><span class="kick">Figure</span><h2>114 안내에 물어본 결과</h2></div>
-        <div class="duo"><div><div id="vz-dns"></div>
-        <ul class="legend">
-          <li><b>권한 없는 응답</b> = 원본 장부가 아니라 중간에서 전해 들은 답(캐시)이라는 뜻이에요. 정상이에요.</li>
-          <li>다른 사람과 IP가 달라도 정상이에요. 사는 곳에 따라 <b>가까운 분점(서버)</b>을 알려 주기 때문이에요.</li>
-        </ul>
-      
-        </div><details class="raw" open><summary><span class="rawbar"><span class="kick">Terminal</span>중요한 줄만 밝게 <label onclick="event.stopPropagation()"><input type="checkbox" checked data-focus="out-dns"> 핵심 줄만 보기</label></span></summary><div class="out focus" id="out-dns"></div></details></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ⑤ tracert -->
-  <section class="mission" id="m-trace">
-    <div class="layout">
-      <aside class="banner"><div class="bh"><div class="mno">MISSION 04</div><h2>바깥 길 따라가 보기</h2><p class="goal">봉투가 프런트를 나서서 OO피자(구글)까지 <b>어떤 우체국·집중국을 몇 번</b> 거치는지 확인해요.</p></div>
-        <div class="bb"><div class="cmd"><code>tracert -d google.com</code><button data-copy="tracert -d google.com">복사</button></div>
-        <ol class="steps"><li><code>-d</code>는 중간 장비 이름을 조회하지 않는 옵션이에요. 더 빨리 끝나요.</li><li>끝날 때까지 30초~1분 정도 걸려요.</li></ol>
-        <div class="warn">회사 네트워크에서는 중간 응답이 막혀 <b>* * *</b>가 많이 나올 수 있어요. 발표 전에 미리 한 번 찍어 두세요.</div>
-        <textarea id="in-trace" placeholder="tracert 결과를 붙여 넣으세요"></textarea>
-        <div class="btns"><button class="btn pri" data-run="trace">그림으로 해석하기</button><button class="btn" data-sample="trace">샘플 결과 넣기</button></div>
-        <div class="msg" id="msg-trace"></div>
-        </div></aside>
-      <div class="card vz stage">
-        <div class="play"><span class="kick">Route</span><h2 style="margin:0">봉투가 지나간 길</h2><span style="flex:1"></span><button class="btn" id="play-trace">↻ 다시 보내기</button></div>
-        <div class="duo"><div><div id="vz-trace" style="overflow-x:auto"></div>
-        <ul class="legend">
-          <li><b>1번</b> = 우리 호텔 프런트(ipTIME). 항상 가장 빨라요.</li>
-          <li><b>통신사 안쪽</b> = 사설·통신사 내부 주소. <b>집중국</b> = 인터넷의 공인 라우터.</li>
-          <li><b>* * *</b> = 그 집중국이 "지나갔다"는 답장만 안 보낸 것. 길이 끊긴 게 아니에요.</li>
-          <li>막대 높이 = 왕복 시간(ms). 바다를 건너는 구간에서 크게 뛰어요.</li>
-        </ul></div>
-      
-        <details class="raw" open><summary><span class="rawbar"><span class="kick">Terminal</span>중요한 줄만 밝게 <label onclick="event.stopPropagation()"><input type="checkbox" checked data-focus="out-trace"> 핵심 줄만 보기</label></span></summary><div class="out focus" id="out-trace"></div></details></div>
-      </div>
-    </div>
-  </section>
-
-  <p class="foot">샘플 결과의 숫자는 설명용 예시예요. 203.0.113.x · 198.51.100.x는 문서 예시용으로 예약된 주소예요. 실제 결과의 공인 IP는 화면 공유 때 가려 두세요.</p>
+    </aside>
+  </div>
+  <p class="foot" style="font-family:var(--mono);font-size:11px;color:var(--sub);margin:22px 6px 0">샘플 결과의 숫자는 설명용 예시예요. 203.0.113.x · 198.51.100.x는 문서 예시용 예약 주소예요. 붙여 넣은 결과는 이 브라우저 밖으로 나가지 않아요. 화면 공유 때는 공인 IP를 가려 두세요.</p>
 </div>
-
 <script>
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
@@ -554,22 +444,6 @@ function drawHotel(holder,r,changed=new Set()){
   return {room,net,pre,auto};
 }
 function maskMac2(m){ return MASK?maskMac(m):m; }
-function factsHtml(r,info,ch){
-  const la=parseDate(r.leaseStart), lb=parseDate(r.leaseEnd);
-  const rows=[
-    ['ip','1',info.auto?'자동 구성 IPv4 주소':'IPv4 주소',info.auto?'임시 번호':'내 객실 번호',info.auto?(r.auto):`${r.ip} (${info.room}호)`,info.auto?'프런트가 대답이 없어 스스로 붙인 임시 번호':'프런트(DHCP)가 빌려준 방 번호'],
-    ['mask','2','서브넷 마스크','호텔 번호 가림판',r.mask?`${r.mask} → ${info.auto?'—':info.net+'/'+info.pre}`:'—',info.auto?'임시 번호라 호텔 구분이 없어요':'앞부분이 같으면 같은 호텔 → 프런트 없이 직접 전달'],
-    ['gw','3','기본 게이트웨이','프런트 (호텔 밖 우편 창구)',r.gw||'없음',r.gw?'호텔 밖으로 갈 우편은 전부 여기로':'출구를 몰라서 바깥으로 못 나가요'],
-    ['dhcp','4','DHCP 서버','방 배정 창구',r.dhcp||'없음',r.dhcp?(r.dhcp===r.gw?'방 배정도 프런트가 해요':'방 배정을 다른 곳에서 해요'):'방을 배정받지 못했어요'],
-    ['dns','5','DNS 서버','114 안내',r.dns.length?r.dns.map(maskIp).join(', '):'없음',!r.dns.length?'가게 이름으로 주소를 못 찾아요':(r.dns[0]===r.gw?'프런트가 114에 대신 전화해 줘요':'114에 직접 전화해요')],
-    ['lease','6','임대 시작 · 만료 날짜','숙박 기간',la&&lb?`${fmtD(la)} → ${fmtD(lb)}`:'—',la&&lb?'만료 전에 노트북이 알아서 연장해요':'임대 정보가 없어요'],
-    ['mac','7','물리적 주소','얼굴 (MAC)',r.mac?maskMac2(r.mac):'—','프런트가 방을 줄 때 기억하는 얼굴'],
-  ];
-  return `<div class="rh-h">결과 읽는 법 · ipconfig 줄 → 그림 속 위치</div>
-    <div class="rh hd"><span></span><span>ipconfig에 나오는 이름</span><span class="k2">그림에서는</span><span>내 값</span><span class="m">뜻</span></div>`+
-    rows.map(([k,n,a,b2,v,m])=>{ const c=ch&&ch.get(k); const fv=c?(k==='mac'?maskMac2(c.from):k==='dns'?c.from.split(',').map(maskIp).join(', '):c.from)||'없음':'';
-      return `<div class="rh${v==='—'||v==='없음'?' off':''}${c?' chg':''}" data-k="${k}"><span class="n">${n}</span><span><b>${esc(a)}</b></span><span class="k2">${b2}</span><span class="v">${c?`<s>${esc(fv)}</s>→ `:''}${esc(v)}${c?'<span class="tag">바뀜</span>':''}</span><span class="m">${m}</span></div>`; }).join('');
-}
 /* ---------------- 샘플 ---------------- */
 function koDate(d){ const w='일월화수목금토'[d.getDay()]; let h=d.getHours(); const ap=h<12?'오전':'오후'; h=h%12||12;
   return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${w}요일 ${ap} ${h}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`; }
@@ -653,85 +527,7 @@ const SAMPLE_TRACE=`
 추적을 완료했습니다.
 `;
 
-/* ---------------- ① 실행 ---------------- */
-let LAST_CFG=null; const IS_SAMPLE={};
-const CMPK=[['ip',r=>r.ip||r.auto,'1 객실 번호'],['mask',r=>r.mask,'2 가림판'],['gw',r=>r.gw,'3 프런트'],['dhcp',r=>r.dhcp,'4 방 배정'],['dns',r=>r.dns.join(','),'5 114'],['mac',r=>r.mac,'7 얼굴']];
-function baseOf(kind){ return parseIpconfig(sampleCfg(kind==='apipa')); }
-function diffSample(kind,r){
-  const b=baseOf(kind), ch=new Map();
-  CMPK.forEach(([k,f,lab])=>{ const x=f(r)||'', y=f(b)||''; if(x!==y) ch.set(k,{lab,from:y,to:x}); });
-  return {b,ch};
-}
-function statusHtml(kind,isSample,ch,info){
-  if(isSample) return `<div class="status">지금은 <b>샘플 값</b>으로 그린 그림이에요. 왼쪽에 내 결과를 붙여 넣으면 <b>샘플과 달라진 곳</b>이 그림·표·터미널에 노란색으로 표시돼요.</div>`;
-  if(!ch.size) return `<div class="status mine">내 결과로 그렸어요 · 샘플과 같은 값이에요 (집 ipTIME 기본 설정 그대로)</div>`;
-  const fmt=(k,v)=>!v?'없음':(k==='mac'?maskMac2(v):k==='dns'?v.split(',').map(maskIp).join(', '):k==='ip'?`${v}`:v);
-  return `<div class="status mine">내 결과로 그렸어요 · 샘플과 다른 값 <b>${ch.size}개</b> ${[...ch].map(([k,c])=>`<span class="cg" data-k="${k}">${c.lab}: ${fmt(k,c.from)} → ${fmt(k,c.to)}</span>`).join('')}</div>`;
-}
-function runCfg(kind){
-  const txtIn=$('in-'+kind).value; const msg=$('msg-'+kind);
-  if(!txtIn.trim()){ msg.className='msg bad'; msg.textContent='결과를 붙여 넣거나 "샘플 결과 넣기"를 눌러 주세요.'; return; }
-  const r=parseIpconfig(txtIn);
-  const isSample=!!IS_SAMPLE[kind];
-  const {ch}=(r.ok&&(r.ip||r.auto))?diffSample(kind,r):{ch:new Map()};
-  const changed=new Set(isSample?[]:[...ch.keys()]);
-  renderLines($('out-'+kind),r.lines,{names:true,v6:true,sec:r.sec,changed});
-  if(!r.ok||(!r.ip&&!r.auto)){ msg.className='msg bad'; msg.textContent='IPv4 주소를 찾지 못했어요. ipconfig /all 결과 전체를 붙여 넣었는지 확인해 주세요.'; $('vz-'+kind).innerHTML=''; $('facts-'+kind).innerHTML=''; return; }
-  const info=drawHotel($('vz-'+kind),r,changed);
-  $('st-'+kind).innerHTML=statusHtml(kind,isSample,changed.size?ch:new Map(),info);
-  $('facts-'+kind).innerHTML=factsHtml(r,info,isSample?null:ch);
-  msg.className='msg';
-  msg.textContent=info.auto?'169.254.x.x 발견: 프런트(DHCP)가 대답하지 않아 노트북이 스스로 임시 번호를 붙였어요.':`"${r.name}" 연결을 해석했어요. 이 호텔에서 내 방은 ${info.room}호예요.`;
-  if(kind==='cfg') LAST_CFG={r,info};
-}
-/* ---------------- ② release/renew ---------------- */
-function drawRenew(step){
-  const h=$('vz-renew'); h.innerHTML='';
-  const svg=S('svg',{viewBox:'0 0 640 400'}); defs(svg); h.appendChild(svg);
-  const L=150,R=490;
-  box(svg,L-80,10,160,48); txt(svg,L,32,'내 노트북',{fw:700}); txt(svg,L,48,'CLIENT',{fs:9.5,fill:'var(--sub)',mono:true});
-  box(svg,R-80,10,160,48); txt(svg,R,32,'프런트 · ipTIME',{fw:700}); txt(svg,R,48,'DHCP SERVER',{fs:9.5,fill:'var(--sub)',mono:true});
-  line(svg,L,58,L,390,{stroke:'var(--line)',dash:'4 5'}); line(svg,R,58,R,390,{stroke:'var(--line)',dash:'4 5'});
-  const S5=[
-    {y:92, dir:1,  lab:'열쇠 반납 (Release)', sub:'ipconfig /release', c:'var(--sub)'},
-    {y:140,dir:0,  lab:'IP 없음 · 방 번호가 사라짐', sub:'이때 인터넷이 끊겨요', c:'var(--bad)'},
-    {y:190,dir:1,  lab:'Discover "방 있어요?"', sub:'ipconfig /renew · 호텔 전체에 방송', c:'var(--accent)',dash:'7 5'},
-    {y:240,dir:-1, lab:'Offer "10호 어떠세요?"', sub:'+ 프런트·114 위치 안내', c:'var(--accent)'},
-    {y:290,dir:1,  lab:'Request "10호 할게요"', sub:'다른 프런트가 있어도 이걸로 확정', c:'var(--accent)',dash:'7 5'},
-    {y:340,dir:-1, lab:'ACK "체크인 완료"', sub:'숙박 기간(임대) 다시 시작', c:'var(--accent)'},
-  ];
-  S5.forEach((s,i)=>{
-    const vis=i<step; const g=S('g',{opacity:vis?1:.13}); svg.appendChild(g);
-    if(s.dir===0){ g.appendChild(S('rect',{x:L-70,y:s.y-16,width:140,height:30,rx:8,fill:'transparent',stroke:s.c,'stroke-dasharray':'4 3'})); txt(g,L,s.y+4,'IP 0.0.0.0',{fw:600,fill:s.c,mono:true}); txt(g,L+95,s.y+4,s.lab,{anchor:'start',fs:12.5,fw:700}); txt(g,L+95,s.y+20,s.sub,{anchor:'start',fs:11,fill:'var(--sub)'}); return; }
-    const x1=s.dir>0?L:R, x2=s.dir>0?R:L;
-    g.appendChild(S('line',{x1,y1:s.y,x2:x2-(s.dir>0?8:-8),y2:s.y,stroke:s.c,'stroke-width':1.8,'stroke-dasharray':s.dash||'','marker-end':'url(#arw)'}));
-    txt(g,(L+R)/2,s.y-8,s.lab,{fw:700,fs:13});
-    txt(g,(L+R)/2,s.y+18,s.sub,{fs:10.5,fill:'var(--sub)',mono:true});
-  });
-  if(step>=6){ box(svg,L-70,362,140,30,{fill:'var(--pill)'}); txt(svg,L,382,'IP = 192.168.0.10',{fw:600,fill:'var(--pill-ink)',fs:12,mono:true}); }
-}
-let renewRun=0;
-async function playRenew(){ const id=++renewRun; for(let i=0;i<=6;i++){ if(id!==renewRun) return; drawRenew(i); await sleep(i===2?1300:950); } }
-function runRenew(){
-  const t=$('in-renew').value, msg=$('msg-renew'), box2=$('cmp-renew');
-  if(!t.trim()){ msg.className='msg bad'; msg.textContent='결과를 붙여 넣거나 "샘플 결과 넣기"를 눌러 주세요.'; return; }
-  const r=parseIpconfig(t);
-  if(!r.ok||!(r.ip||r.auto)){ msg.className='msg bad'; msg.textContent='IPv4 주소를 찾지 못했어요.'; box2.innerHTML=''; return; }
-  const now=r.ip||r.auto;
-  const before=LAST_CFG?(LAST_CFG.r.ip||LAST_CFG.r.auto):null;
-  const roomOf=(ip,mask)=>ip2n(ip)-((ip2n(ip)&ip2n(mask||'255.255.255.0'))>>>0);
-  const rn=roomOf(now,r.mask);
-  msg.className='msg';
-  if(!before){ msg.textContent='미션 01 결과가 아직 없어서 지금 번호만 보여 드려요. 01을 먼저 해 두면 전후 비교가 돼요.';
-    box2.innerHTML=`<div class="cmp">지금 <span class="room">${rn}호</span> <span class="mono">${now}</span></div>`; return; }
-  const rb=roomOf(before,LAST_CFG.r.mask);
-  const same=before===now;
-  box2.innerHTML=`<div class="cmp">미션 01 때 <span class="room">${rb}호</span> → 다시 받은 뒤 <span class="room">${rn}호</span>
-    <b style="color:${same?'var(--ok)':'var(--warn)'}">${same?'같은 방 재배정':'다른 방 배정'}</b></div>
-    <p class="goal" style="margin-top:8px;font-size:13px;color:var(--sub)">${same?'프런트(ipTIME)가 얼굴(MAC)을 기억하고 같은 방을 다시 줬어요. 임대 기록이 남아 있기 때문이에요.':'이전 방이 다른 손님에게 갔거나 기록이 지워져서 새 방을 받았어요. 정상이에요. 늘 같은 방을 원하면 ipTIME의 "고정 할당"을 써요.'}</p>`;
-}
 
-/* ---------------- ④ nslookup ---------------- */
 function parseNs(text){
   const lines=text.replace(/\r/g,'').split('\n'); let server=null,serverName=null,name=null,auth=true; const addrs=[]; let inAns=false,lastWasAddr=false; const out=[];
   lines.forEach(raw=>{
@@ -739,39 +535,14 @@ function parseNs(text){
     if((m=raw.match(/^(서버|Server):\s*(.*)$/i))){ serverName=m[2].trim(); L.k='srv'; L.chip='→ 물어본 114'; lastWasAddr=false; }
     else if((m=raw.match(/^(Address(es)?):\s*(.*)$/i))){ const v=m[3].trim(); if(!inAns){ server=v.replace(/#\d+$/,''); L.k='srv'; L.chip='→ 114 번호'; } else { addrs.push(v); L.k='ans'; L.chip='→ 가게 번지'; } lastWasAddr=true; }
     else if((m=raw.match(/^(이름|Name):\s*(.*)$/i))){ name=m[2].trim(); inAns=true; L.k='name'; L.chip='→ 물어본 가게 이름'; lastWasAddr=false; }
-    else if(/권한 없는 응답|Non-authoritative/i.test(raw)){ auth=false; L.k='name'; L.chip='→ 전해 들은 답(캐시)'; }
+    else if(/권한 없는 응답|Non-authoritative/i.test(raw)){ auth=false; L.k='auth'; L.chip='→ 전해 들은 답(캐시)'; }
     else if(/^\s+\S/.test(raw)&&lastWasAddr&&inAns){ addrs.push(raw.trim()); L.k='ans'; L.chip='→ 가게 번지'; }
     else lastWasAddr=false;
     out.push(L);
   });
   return {server,serverName,name,auth,addrs,lines:out};
 }
-function runDns(){
-  const t=$('in-dns').value,msg=$('msg-dns');
-  if(!t.trim()){ msg.className='msg bad'; msg.textContent='결과를 붙여 넣거나 "샘플 결과 넣기"를 눌러 주세요.'; return; }
-  const r=parseNs(t); renderLines($('out-dns'),r.lines,{keep:r.addrs});
-  if(!r.name||!r.addrs.length){ msg.className='msg bad'; msg.textContent='이름·주소 응답을 찾지 못했어요. 도메인 철자를 확인해 주세요.'; $('vz-dns').innerHTML=''; return; }
-  msg.className='msg'; msg.textContent=`${r.name}의 번지 ${r.addrs.length}개를 받았어요.`;
-  const gw=LAST_CFG?.r.gw||'192.168.0.1'; const viaFront=r.server===gw||ipClass(r.server)==='private';
-  const h=$('vz-dns'); h.innerHTML='';
-  const v4=r.addrs.filter(isV4), v6=r.addrs.filter(a=>a.includes(':'));
-  const H=200+Math.max(v4.length,1)*34+(v6.length?34+v6.length*30:0);
-  const svg=S('svg',{viewBox:`0 0 640 ${H}`}); defs(svg); h.appendChild(svg);
-  const a=grp(svg,'name'); box(a,10,20,170,70); txt(a,95,48,'내 노트북',{fw:700}); txt(a,95,70,`"${r.name} 주소?"`,{fs:11.5,mono:true,fill:'var(--text)'});
-  const b=grp(svg,'srv'); box(b,236,20,180,70); txt(b,326,46,viaFront?'프런트 (114 중계)':'114 안내 (DNS)',{fw:700}); txt(b,326,68,maskIp(r.server||'—'),{fs:12,fw:600,mono:true}); txt(b,326,84,viaFront?'프런트가 통신사 DNS에 대신 물어봄':'',{fs:10.5,fill:'var(--sub)'});
-  line(svg,180,55,236,55,{arrow:true});
-  const c=grp(svg,'name'); box(c,472,20,158,70,{dash:'5 4'}); txt(c,551,46,'원본 장부',{fw:700}); txt(c,551,66,r.auth?'원본에서 직접':'(권한 없는 응답)',{fs:11.5,fill:'var(--sub)'}); txt(c,551,82,r.auth?'':'중간에서 전해 들은 답',{fs:10.5,fill:'var(--sub)'});
-  line(svg,416,55,472,55,{dash:'4 4',arrow:true});
-  txt(svg,20,128,`답 · ${r.name}의 번지`,{anchor:'start',fw:700,fs:14});
-  let y=142;
-  const chip=(label,addr,tag,col)=>{ const g=grp(svg,'ans'); g.appendChild(S('rect',{x:20,y,width:600,height:26,rx:8,class:'chipbg',fill:'var(--panel)',stroke:'var(--line)'}));
-    txt(g,34,y+18,tag,{anchor:'start',fs:11,fw:600,fill:col,mono:true}); txt(g,150,y+18,addr,{anchor:'start',fs:12.5,fw:600,mono:true}); txt(g,606,y+18,label,{anchor:'end',fs:11,fill:'var(--sub)'}); y+=34; };
-  v4.forEach(x=>chip('지금 쓰는 IPv4 번지',x,'IPv4','var(--accent)'));
-  if(v6.length){ y+=4; v6.forEach(x=>chip('새 주소 체계 (주소가 사실상 무한)',x,'IPv6','var(--sub)')); }
-  txt(svg,20,y+18,v4.length>1?'번지가 여러 개 = 손님을 여러 서버로 나눠 받는 중':'다른 지역·시간에 물어보면 다른 번지가 나올 수 있어요 (가까운 분점)',{anchor:'start',fs:12,fill:'var(--sub)'});
-}
 
-/* ---------------- ⑤ tracert ---------------- */
 function parseTrace(text){
   const lines=text.replace(/\r/g,'').split('\n'); let dest=null; const hops=[]; const out=[];
   lines.forEach(raw=>{
@@ -789,7 +560,7 @@ function parseTrace(text){
   if(!dest){ const pre=lines.slice(0,4).join(' ').match(IP4); if(pre) dest=pre[0]; }
   return {dest,hops,lines:out};
 }
-let traceRun=0, LAST_TRACE=null;
+
 function hopKind(h,i,all,dest,gw){
   if(!h.ip) return ['','응답 안 함','var(--sub)'];
   if(i===0||h.ip===gw) return ['','우리 호텔 프런트','var(--ink)'];
@@ -797,24 +568,239 @@ function hopKind(h,i,all,dest,gw){
   const c=ipClass(h.ip); if(c==='private'||c==='cgnat') return ['','통신사 안쪽','var(--text)'];
   return ['','집중국 (인터넷)','var(--sub)'];
 }
-function drawTrace(r){
-  const h=$('vz-trace'); h.innerHTML='';
+
+const CMPK=[['ip',r=>r.ip||r.auto,'1 객실 번호'],['mask',r=>r.mask,'2 가림판'],['gw',r=>r.gw,'3 프런트'],['dhcp',r=>r.dhcp,'4 방 배정'],['dns',r=>r.dns.join(','),'5 114'],['mac',r=>r.mac,'7 얼굴']];
+function baseOf(kind){ return parseIpconfig(sampleCfg(kind==='apipa')); }
+function diffSample(kind,r){
+  const b=baseOf(kind), ch=new Map();
+  CMPK.forEach(([k,f,lab])=>{ const x=f(r)||'', y=f(b)||''; if(x!==y) ch.set(k,{lab,from:y,to:x}); });
+  return {b,ch};
+}
+function statusHtml(kind,isSample,ch,info){
+  if(isSample) return `<div class="status">지금은 <b>샘플 값</b>으로 그린 그림이에요. 오른쪽에 내 결과를 붙여 넣으면 <b>샘플과 달라진 곳</b>이 그림·표·터미널에 노란색으로 표시돼요.</div>`;
+  if(!ch.size) return `<div class="status mine">내 결과로 그렸어요 · 샘플과 같은 값이에요 (집 ipTIME 기본 설정 그대로)</div>`;
+  const fmt=(k,v)=>!v?'없음':(k==='mac'?maskMac2(v):k==='dns'?v.split(',').map(maskIp).join(', '):k==='ip'?`${v}`:v);
+  return `<div class="status mine">내 결과로 그렸어요 · 샘플과 다른 값 <b>${ch.size}개</b> ${[...ch].map(([k,c])=>`<span class="cg" data-k="${k}">${c.lab}: ${fmt(k,c.from)} → ${fmt(k,c.to)}</span>`).join('')}</div>`;
+}
+
+
+/* ================= 레슨 공통 상태 ================= */
+const ST={};              // 레슨별 {text, r, sample}
+let CUR='cfg', STEP=1, ANIM=0;
+const LAST=()=>ST.cfg&&ST.cfg.r&&ST.cfg.r.ok?ST.cfg.r:parseIpconfig(sampleCfg(false));
+function hotelInfo(r){
+  const ip=r.ip||r.auto, auto=!r.ip&&!!r.auto, mask=r.mask||'255.255.0.0', pre=prefixOf(mask);
+  const netN=((ip2n(ip)&ip2n(mask))>>>0); return {ip,auto,net:n2ip(netN),pre,room:ip2n(ip)-netN};
+}
+function leaseLeft(r){ const a=parseDate(r.leaseStart), b=parseDate(r.leaseEnd); if(!a||!b) return null; const left=b-Date.now(); return left>0?`${Math.floor(left/3.6e6)}시간 ${Math.floor(left%3.6e6/6e4)}분`:'곧 연장'; }
+const roomOf=(ip,mask)=>ip2n(ip)-((ip2n(ip)&ip2n(mask||'255.255.255.0'))>>>0);
+const code=v=>`<code>${esc(v)}</code>`;
+
+/* ================= 레슨 정의 ================= */
+const LESSONS={
+cfg:{ n:'01', title:'내 객실 확인', tint:'sky', mins:'5분', level:'입문',
+  desc:'프런트(ipTIME)에게 받은 객실 번호, 호텔 번호, 프런트 위치, 114 번호를 한 줄씩 읽어요.',
+  cmds:['ipconfig /all'], placeholder:'ipconfig /all 결과를 붙여 넣으세요',
+  sample:()=>sampleCfg(false), parse:parseIpconfig, ok:r=>r.ok&&!!(r.ip||r.auto),
+  bad:'IPv4 주소를 찾지 못했어요. ipconfig /all 결과 전체를 붙여 넣었는지 확인해 주세요.',
+  legend:[['var(--accent)','지금 보는 곳'],['var(--chg)','샘플과 다른 값'],['var(--sub)','아직 안 본 곳']],
+  learn:[['객실 번호와 호텔 번호를 나누는 법',3],['프런트(게이트웨이)가 하는 일',4],['방 배정과 114를 누가 맡는지',6],['숙박 기간과 MAC 주소의 뜻',8]],
+  metrics:[['ip','객실 번호'],['mask','호텔 번호'],['gw','프런트'],['dns','114'],['lease','남은 숙박']],
+  mval(r,k){ const h=hotelInfo(r);
+    return {ip:h.auto?`${h.ip} (임시)`:h.ip, mask:h.auto?'—':`${h.net}/${h.pre}`, gw:r.gw||'없음', dns:r.dns.length?maskIp(r.dns[0]):'없음', lease:leaseLeft(r)||'—'}[k]; },
+  steps:[
+    {t:'명령 한 줄로 방 정보 보기', tag:'명령', cmd:'ipconfig /all', show:[], k:null, lines:[],
+     body:r=>`<p>Windows 검색에서 <b>cmd</b>를 열고 ${code('ipconfig /all')}을 입력해요. 노트북이 지금 받은 네트워크 정보를 전부 보여 줘요.</p><p>결과는 길지만 이 레슨에서 읽을 줄은 7개뿐이에요. 한 줄씩 그림과 짝지어 볼게요.</p>`,
+     tip:'프런트에 "제 숙박 카드 좀 보여 주세요" 하고 묻는 것과 같아요. 카드에 방 번호, 호텔 번호, 프런트 위치가 다 적혀 있어요.'},
+    {t:'내 객실 번호 · IPv4 주소', tag:'개념', show:['ip'], k:'ip', lines:['ip','auto'],
+     body:r=>{const h=hotelInfo(r); return h.auto?`<p>${code(h.ip)}는 <b>169.254</b>로 시작하는 임시 번호예요. 프런트(DHCP)가 대답하지 않아서 노트북이 스스로 붙였어요.</p><p>이 상태에서는 호텔 밖으로 나갈 수 없어요.</p>`
+       :`<p><b>IPv4 주소</b>가 이 호텔 안에서 내 노트북의 객실 번호예요.</p><p>${code(h.ip)} 중 마지막 칸 <b>${h.room}</b>이 방 번호예요. 같은 공유기에 붙은 폰·태블릿은 이 칸만 달라요.</p>`},
+     tip:'같은 호텔(공유기)에 묵는 손님끼리는 방 번호만 달라요. 노트북 10호, 폰 23호, 태블릿 24호처럼요.'},
+    {t:'호텔 번호 가림판 · 서브넷 마스크', tag:'개념', show:['mask'], k:'mask', lines:['mask'],
+     body:r=>{const h=hotelInfo(r); return `<p>${code(r.mask||'—')}는 주소 앞부분 몇 칸이 <b>호텔 번호</b>인지 알려 주는 가림판이에요.</p><p>255인 칸까지가 호텔 번호라서 ${code(h.net+'/'+h.pre)}이 우리 호텔이에요. 앞부분이 같은 상대에게는 프런트를 거치지 않고 바로 전달해요.</p>`},
+     tip:'"/24"는 앞 24비트, 즉 세 칸이 호텔 번호라는 뜻이에요. 그래서 남은 한 칸(0~255)이 방 번호가 돼요.'},
+    {t:'프런트 · 기본 게이트웨이', tag:'개념', show:['gw'], k:'gw', lines:['gw'],
+     body:r=>`<p>호텔 밖으로 나가는 우편은 전부 <b>프런트</b> ${code(r.gw||'없음')}로 가요. 집에서는 ipTIME 공유기가 프런트예요.</p><p>프런트는 봉투의 보내는 사람을 <b>호텔 주소(공인 IP)</b>로 바꿔서 내보내요. 이게 NAT예요.</p>`,
+     tip:'브라우저 주소창에 이 번호를 치면 ipTIME 관리자 화면이 열려요. 프런트 사무실 문이에요.'},
+    {t:'방 배정 창구 · DHCP 서버', tag:'개념', show:[], k:'dhcp', lines:['dhcpOn','dhcp'],
+     body:r=>`<p>${code('DHCP 사용 : 예')}는 방 번호를 손으로 정하지 않고 <b>배정받았다</b>는 뜻이에요.</p><p>배정 창구는 ${code(r.dhcp||'없음')}. ${r.dhcp&&r.dhcp===r.gw?'프런트가 방 배정도 같이 해요.':r.dhcp?'프런트가 아닌 다른 곳에서 방을 배정해요.':'방을 배정받지 못했어요.'}</p>`,
+     tip:'체크인할 때 프런트가 빈 방 열쇠를 건네주는 장면이에요. 레슨 02에서 이 과정을 직접 다시 해 봐요.'},
+    {t:'114 안내 · DNS 서버', tag:'개념', show:['dns'], k:'dns', lines:['dns'],
+     body:r=>{const viaGw=r.dns.length&&r.dns[0]===r.gw; return `<p>가게 이름(도메인)만 알 때 번지(IP)를 물어보는 곳이에요.</p><p>${!r.dns.length?'물어볼 곳이 없어서 이름으로는 가게를 못 찾아요.':viaGw?`DNS 서버가 프런트 번호 ${code(r.gw)}와 같아요. 프런트가 114에 <b>대신 전화</b>해 주는 구조예요.`:`${code(maskIp(r.dns[0]))}에 <b>직접 전화</b>해요. 통신사나 구글 같은 바깥 114예요.`}</p>`},
+     tip:'레슨 03에서 nslookup으로 114에 직접 물어봐요.'},
+    {t:'숙박 기간 · DHCP 임대', tag:'개념', show:['lease'], k:'lease', lines:['leaseStart','leaseEnd'],
+     body:r=>{const l=leaseLeft(r); return `<p>방 번호는 영원히 내 것이 아니라 <b>빌린 것</b>이에요. 임대 시작·만료 날짜가 체크인·체크아웃 시각이에요.</p><p>${l?`남은 시간은 <b>${l}</b>. 만료 전에 노트북이 알아서 연장을 요청해요.`:'임대 정보가 없어요. 방 번호를 직접 정한(고정 IP) 경우예요.'}</p>`},
+     tip:'장기 투숙객이 체크아웃 날 아침에 "하루 더요" 하고 연장하는 것과 같아요.'},
+    {t:'얼굴 · 물리적 주소 (MAC)', tag:'개념', show:[], k:'mac', lines:['mac'],
+     body:r=>`<p>${code(r.mac?maskMac2(r.mac):'—')}은 네트워크 카드에 새겨진 고유 번호예요. 방 번호(IP)는 바뀌어도 이건 그대로예요.</p><p>프런트는 이 얼굴을 기억해서 다음에도 <b>같은 방</b>을 주곤 해요.</p>`,
+     tip:'앞 6자리는 제조사 번호예요. 그래서 "민감 정보 가리기"를 켜면 뒤 6자리만 숨겨요.'},
+  ]},
+renew:{ n:'02', title:'체크아웃 → 체크인', tint:'mint', mins:'5분', level:'입문',
+  desc:'방 열쇠(IP)를 반납했다가 다시 받으면서, DHCP 4단계(DORA)가 실제로 일어나는 걸 따라가요.',
+  cmds:['ipconfig /release','ipconfig /renew','ipconfig'], placeholder:'/renew 후 ipconfig 결과를 붙여 넣으세요',
+  sample:()=>SAMPLE_RENEW, parse:parseIpconfig, ok:r=>r.ok&&!!(r.ip||r.auto), bad:'IPv4 주소를 찾지 못했어요.',
+  legend:[['var(--sub)','반납'],['var(--accent)','DHCP 메시지'],['var(--bad)','IP 없음']],
+  learn:[['/release와 /renew가 하는 일',3],['DHCP 4단계: Discover · Offer · Request · ACK',6],['다시 받아도 같은 방을 받는 이유',6]],
+  metrics:[['ipst','IP'],['dora','DHCP 단계'],['net','인터넷'],['room','방 번호']],
+  ctx(){ const b=LAST(), a=ST.renew.r; const bi=b.ip||b.auto, ai=a.ip||a.auto; return {before:bi, rb:roomOf(bi,b.mask), now:ai, rn:roomOf(ai,a.mask), same:bi===ai}; },
+  at(i,c){ return {ipst:i===1?c.before:i<6?'0.0.0.0':c.now, dora:['—','—','D','D · O','D · O · R','D · O · R · A'][i-1], net:i===1||i===6?'연결':'끊김', room:i===1?`${c.rb}호`:i<6?'—':`${c.rn}호`}; },
+  steps:[
+    {t:'지금 내 방 확인', tag:'확인', show:['ipst','net','room'], lines:[], linesFrom:'cfg', cfgLines:['ip'],
+     body:(r,c)=>`<p>레슨 01에서 본 대로 지금 ${code(c.before)}, <b>${c.rb}호</b>에 묵고 있어요.</p><p>이번엔 열쇠를 일부러 반납했다가 다시 받아 볼 거예요.</p>`,
+     warn:'<b>/release 순간 인터넷이 끊겨요.</b> 화상회의·화면 공유 중이면 공유가 끊길 수 있어요. 발표 중에는 이 애니메이션으로 보여 주고, 직접 실행은 미리 해 둔 결과로 대신하세요.',
+     tip:'체크아웃했다가 바로 다시 체크인하는 손님이라고 생각하면 돼요.'},
+    {t:'열쇠 반납 · Release', tag:'명령', cmd:'ipconfig /release', show:['ipst','net','room'],
+     body:()=>`<p>노트북이 프런트에 "방 반납할게요"(DHCP Release)를 보내고 IP를 비워요.</p><p>이 순간 방 번호가 ${code('0.0.0.0')}이 되고 인터넷이 끊겨요.</p>`,
+     tip:'방 번호가 없으면 우편을 받을 주소도, 내보낼 출구도 없어요.'},
+    {t:'Discover · "방 있어요?"', tag:'명령', cmd:'ipconfig /renew', show:['dora'],
+     body:()=>`<p>${code('/renew')}를 치면 노트북은 아직 프런트 번호를 모르는 상태라 <b>호텔 전체에 방송</b>해요.</p><p>보내는 사람은 ${code('0.0.0.0')}, 받는 사람은 ${code('255.255.255.255')}(모두)예요.</p>`,
+     tip:'로비 한가운데서 "빈 방 있어요?" 하고 크게 외치는 것과 같아요.'},
+    {t:'Offer · "○호 어떠세요?"', tag:'개념', show:['dora'],
+     body:(r,c)=>`<p>프런트가 빈 방 <b>${c.rn}호</b>를 제안하면서 프런트 위치, 114 번호, 숙박 기간도 같이 알려 줘요.</p>`,
+     tip:'호텔에 프런트가 여러 개(공유기 여러 대)면 여러 곳에서 제안이 올 수 있어요.'},
+    {t:'Request · "○호 할게요"', tag:'개념', show:['dora'],
+     body:()=>`<p>노트북이 받은 제안 중 하나를 골라 "이 방으로 할게요"라고 다시 <b>방송</b>해요.</p><p>방송으로 보내는 이유는, 다른 프런트에게도 "당신 제안은 안 받아요"라고 알리기 위해서예요.</p>`,
+     tip:'여러 프런트 앞에서 "저는 저쪽 방으로 할게요" 하고 공개적으로 말하는 장면이에요.'},
+    {t:'ACK · 체크인 완료', tag:'확인', show:['ipst','dora','net','room'], lines:['ip','auto'],
+     body:(r,c)=>`<p>프런트가 확정(ACK)하면 방 번호가 다시 생기고 숙박 기간이 새로 시작돼요.</p><p>${c.same?`레슨 01과 <b>같은 ${c.rn}호</b>를 다시 받았어요. 프런트가 얼굴(MAC)을 기억하고 있었기 때문이에요.`:`이번엔 <b>${c.rn}호</b>로 바뀌었어요 (이전 ${c.rb}호). 이전 방이 다른 손님에게 갔거나 기록이 지워진 경우예요.`}</p>`,
+     tip:'늘 같은 방을 원하면 ipTIME의 "고정 할당"을 써요. 개념 03에서 다뤄요.'},
+  ]},
+dns:{ n:'03', title:'114에 물어보기', tint:'teal', mins:'4분', level:'입문',
+  desc:'가게 이름(도메인)을 말하면 114 안내(DNS)가 번지(IP)를 알려 주는 과정을 따라가요.',
+  cmds:['nslookup google.com'], placeholder:'nslookup 결과를 붙여 넣으세요',
+  sample:()=>SAMPLE_DNS, parse:parseNs, ok:r=>!!(r.name&&r.addrs.length), bad:'이름·주소 응답을 찾지 못했어요. 도메인 철자를 확인해 주세요.',
+  legend:[['var(--accent)','지금 보는 곳'],['var(--sub)','IPv6']],
+  learn:[['nslookup으로 114에 직접 묻는 법',2],['"권한 없는 응답"의 뜻',3],['IPv4와 IPv6, 번지가 사람마다 다른 이유',5]],
+  metrics:[['name','물어본 가게'],['srv','물어본 114'],['auth','답의 출처'],['v4','IPv4 번지'],['v6','IPv6']],
+  mval(r,k){ const v4=r.addrs.filter(isV4), v6=r.addrs.filter(a=>a.includes(':'));
+    return {name:r.name||'—', srv:maskIp(r.server||'—'), auth:r.auth?'원본 장부':'전해 들은 답', v4:v4.length?v4[0]+(v4.length>1?` 외 ${v4.length-1}`:''):'없음', v6:v6.length?`${v6.length}개`:'없음'}[k]; },
+  steps:[
+    {t:'가게 이름만 알 때', tag:'명령', cmd:'nslookup google.com', show:['name'], k:'name', lines:['name'],
+     body:()=>`<p>주소창에 치는 ${code('google.com')}은 가게 이름이에요. 봉투에는 번지(IP)를 써야 해서 먼저 114에 물어봐요.</p><p>${code('nslookup')}은 그 질문을 직접 해 보는 명령이에요.</p>`,
+     tip:'OO피자 번호를 몰라서 114에 "OO피자 번호 좀 알려 주세요" 하고 묻는 장면이에요.'},
+    {t:'프런트가 114에 대신 전화', tag:'개념', show:['srv'], k:'srv', lines:['srv'],
+     body:r=>{const via=r.server===LAST().gw||ipClass(r.server)==='private'; return `<p>${code('서버')}·${code('Address')} 줄이 내가 물어본 114예요. 번호는 ${code(maskIp(r.server||'—'))}.</p><p>${via?'프런트(ipTIME) 번호와 같아요. 프런트가 질문을 받아서 통신사 DNS에 <b>대신 물어봐</b> 줘요.':'바깥 114에 <b>직접</b> 물어봤어요.'} ${code('UnKnown')}은 이름표가 없다는 뜻일 뿐 정상이에요.</p>`},
+     tip:'방 전화로 0번(프런트)을 누르면 프런트가 114에 대신 걸어 주는 호텔이에요.'},
+    {t:'권한 없는 응답 · 전해 들은 답', tag:'개념', show:['auth'], k:'auth', lines:['auth'],
+     body:r=>r.auth?`<p>이번 답은 원본 장부(권한 있는 DNS)에서 직접 왔어요.</p>`:`<p><b>권한 없는 응답</b>은 원본 장부(권한 있는 DNS)가 아니라 중간에서 <b>전해 들은 답</b>(캐시)이라는 뜻이에요.</p><p>오류가 아니에요. 대부분의 답은 이렇게 와요.</p>`,
+     tip:'114 상담원이 매번 가게에 전화하지 않고, 적어 둔 메모를 보고 알려 주는 거예요.'},
+    {t:'번지 받기 · IPv4와 IPv6', tag:'확인', show:['v4','v6'], k:'ans', lines:['ans'],
+     body:r=>{const v4=r.addrs.filter(isV4), v6=r.addrs.filter(a=>a.includes(':')); return `<p>${code('Addresses')} 아래가 받은 번지예요. IPv4 ${code(v4[0]||'—')}${v6.length?`와 IPv6 ${code(v6[0])}`:''}.</p><p>IPv6는 주소가 사실상 무한한 새 체계예요. 둘 다 같은 가게를 가리켜요.</p>`},
+     tip:'이제 봉투에 이 번지를 적어서 프런트로 보내요. 레슨 04에서 그 길을 따라가요.'},
+    {t:'번지가 사람마다 다른 이유', tag:'개념', show:[], k:'ans', lines:[],
+     body:r=>{const n=r.addrs.filter(isV4).length; return `<p>다른 사람과 IP가 달라도 정상이에요. 큰 가게는 지역마다 분점(서버)이 있어서, 묻는 위치에 따라 <b>가까운 분점</b>을 알려 줘요.</p>${n>1?'<p>번지가 여러 개 = 손님을 여러 서버로 나눠 받는 중이에요.</p>':''}`},
+     tip:'같은 "OO피자" 대표번호로 전화해도 동네마다 가까운 지점으로 연결되는 것과 같아요.'},
+  ]},
+trace:{ n:'04', title:'바깥 길 따라가기', tint:'lilac', mins:'6분', level:'중급',
+  desc:'봉투가 프런트를 나서서 OO피자(구글)까지 어떤 우체국·집중국을 몇 번 거치는지 확인해요.',
+  cmds:['tracert -d google.com'], placeholder:'tracert 결과를 붙여 넣으세요',
+  sample:()=>SAMPLE_TRACE, parse:parseTrace, ok:r=>r.hops.length>0, bad:'홉 줄을 찾지 못했어요. tracert 결과 전체를 붙여 넣어 주세요.',
+  legend:[['var(--ink)','프런트'],['var(--text)','통신사 안쪽'],['var(--sub)','인터넷 집중국'],['var(--accent)','목적지']],
+  learn:[['tracert가 길을 알아내는 원리',1],['프런트와 통신사 구간 구분하기',3],['* * *와 시간이 튀는 구간 읽기',5]],
+  metrics:[['hop','지나간 곳'],['ms','이번 구간'],['star','답장 없음'],['dest','목적지']],
+  marks(r){ const n=r.hops.length, gw=LAST().gw||r.hops[0]?.ip;
+    let isp=0; r.hops.forEach((h,i)=>{ if(i&&h.ip&&['private','cgnat'].includes(ipClass(h.ip))) isp=i; });
+    const star=r.hops.findIndex(h=>!h.ip);
+    let jump=-1,jv=0; r.hops.forEach((x,i)=>{ if(i&&x.avg!=null){ const p=[...r.hops.slice(0,i)].reverse().find(q=>q.avg!=null); if(p&&x.avg-p.avg>jv){jv=x.avg-p.avg;jump=i;} } });
+    const c=[0,0,Math.max(0,isp),0,0,n-1]; c[3]=Math.max(c[2],star); c[4]=Math.max(c[3],jv>15?jump:c[3]); c[5]=Math.max(c[4],n-1);
+    return {n,gw,isp,star,jump,jv:Math.round(jv),cut:c}; },
+  steps:[
+    {t:'봉투에 "몇 곳까지" 도장 찍기', tag:'명령', cmd:'tracert -d google.com', hops:-1, lines:['dest'],
+     body:()=>`<p>tracert는 봉투에 "1곳만 지나면 돌아와", "2곳만…"처럼 <b>지날 수 있는 횟수</b>(TTL)를 1씩 늘려 보내요.</p><p>횟수가 다 된 곳에서 "여기까지 왔어요" 답장을 보내 주니, 답장을 모으면 길이 보여요.</p>`,
+     warn:'회사 네트워크에서는 중간 응답이 막혀 <b>* * *</b>가 많이 나올 수 있어요. 발표 전에 미리 한 번 찍어 두세요.',
+     tip:'-d는 중간 장비 이름을 조회하지 않는 옵션이라 더 빨리 끝나요. 보통 30초~1분 걸려요.'},
+    {t:'1번 · 우리 호텔 프런트', tag:'확인', hops:1,
+     body:(r,m)=>{const h=r.hops[0]; return `<p>첫 번째 답장은 프런트(ipTIME) ${code(h.ip||'—')}에서 와요. 같은 집 안이라 <b>${h.avg==null?'—':h.avg<1?'1ms 미만':Math.round(h.avg)+'ms'}</b>로 가장 빨라요.</p>`},
+     tip:'방을 나서서 프런트 데스크까지. 늘 가장 가까운 첫 관문이에요.'},
+    {t:'통신사 안쪽', tag:'개념', hops:2,
+     body:(r,m)=>m.isp>0?`<p>${m.isp>1?`2~${m.isp+1}번`:'2번'}은 ${code('10.x')}, ${code('100.64.x')} 같은 사설 주소예요. 아직 <b>통신사 건물 안</b>을 지나는 중이에요.</p>`:`<p>이번 결과엔 통신사 내부 주소가 보이지 않아요. 프런트에서 바로 공인 라우터로 넘어갔어요.</p>`,
+     tip:'동네 우체국(통신사) 안에서 분류대를 몇 번 거치는 단계예요.'},
+    {t:'* * * · 답장 안 하는 곳', tag:'개념', hops:3,
+     body:(r,m)=>`<p>${m.star>=0?`${m.star+1}번 줄의 ${code('* * *')}는 그 장비가 "지나갔다"는 답장만 안 보낸 거예요. 봉투는 그대로 다음 곳으로 가요.`:'이번엔 모든 곳이 답장을 보냈어요.'}</p><p>회사 네트워크에서는 이런 줄이 더 많이 나와요. 길이 끊긴 게 아니에요.</p>`,
+     tip:'바쁜 집중국이 도장만 찍고 영수증은 안 써 주는 경우예요.'},
+    {t:'시간이 크게 뛰는 구간', tag:'개념', hops:4,
+     body:(r,m)=>m.jump>0&&m.jv>15?`<p>${m.jump}번에서 ${m.jump+1}번으로 갈 때 왕복 시간이 <b>+${m.jv}ms</b> 뛰었어요. 거리가 크게 멀어지는 구간이에요 (해외 회선, 다른 도시의 데이터센터 등).</p>`:`<p>이번 결과엔 크게 튀는 구간이 없어요. 가까운 분점(서버)에 연결됐다는 뜻이에요.</p>`,
+     tip:'광케이블 속 빛은 1ms에 약 200km를 가요. 왕복 시간이라 1ms ≈ 편도 100km 정도로 어림해요.'},
+    {t:'도착 · OO피자', tag:'확인', hops:5,
+     body:(r,m)=>`<p>${m.n}번째에서 목적지 ${code(r.dest||r.hops[m.n-1]?.ip||'—')}에 도착했어요. 프런트를 포함해 <b>${m.n}곳</b>을 거쳤어요.</p><p>막대 높이가 왕복 시간이에요. 멀리 갈수록 계단처럼 올라가요.</p>`,
+     tip:'"추적을 완료했습니다"가 나오면 끝이에요. 개념 02에서 본 길과 같은 길이에요.'},
+  ]},
+};
+const ORDER=['cfg','renew','dns','trace'];
+
+/* ================= 그림: 레슨별 ================= */
+function focusSvg(svg,shown,cur){
+  svg.querySelectorAll('[data-k]').forEach(e=>{ const k=e.dataset.k; e.classList.toggle('hot',k===cur);
+    e.style.opacity=(shown.has(k)||k===cur)?'':'.13'; e.style.transition='opacity .35s'; });
+}
+function drawRenew2(holder,step,c){
+  holder.innerHTML='';
+  const svg=S('svg',{viewBox:'0 0 640 400'}); defs(svg); holder.appendChild(svg);
+  const L=150,R=490;
+  box(svg,L-80,10,160,48); txt(svg,L,32,'내 노트북',{fw:700}); txt(svg,L,48,'CLIENT',{fs:9.5,fill:'var(--sub)',mono:true});
+  box(svg,R-80,10,160,48); txt(svg,R,32,'프런트 · ipTIME',{fw:700}); txt(svg,R,48,'DHCP SERVER',{fs:9.5,fill:'var(--sub)',mono:true});
+  line(svg,L,58,L,390,{stroke:'var(--line-strong)',dash:'4 5',sw:1.2}); line(svg,R,58,R,390,{stroke:'var(--line-strong)',dash:'4 5',sw:1.2});
+  const S5=[
+    {y:92, dir:1,  lab:'열쇠 반납 (Release)', sub:'ipconfig /release', c:'var(--sub)'},
+    {y:140,dir:0,  lab:'IP 없음 · 방 번호가 사라짐', sub:'이때 인터넷이 끊겨요', c:'var(--bad)'},
+    {y:190,dir:1,  lab:'Discover "방 있어요?"', sub:'호텔 전체에 방송 · 255.255.255.255', c:'var(--accent)',dash:'7 5'},
+    {y:240,dir:-1, lab:`Offer "${c.rn}호 어떠세요?"`, sub:'+ 프런트 · 114 위치 · 숙박 기간', c:'var(--accent)'},
+    {y:290,dir:1,  lab:`Request "${c.rn}호 할게요"`, sub:'다른 프런트에게도 들리게 방송', c:'var(--accent)',dash:'7 5'},
+    {y:340,dir:-1, lab:'ACK "체크인 완료"', sub:'숙박 기간(임대) 다시 시작', c:'var(--accent)'},
+  ];
+  const vis=[0,2,3,4,5,6][step-1]; const shown=step===1?0:vis;
+  S5.forEach((s,i)=>{
+    if(i===1&&step>=3){ /* IP 없음은 반납 직후만 강조 */ }
+    const on=i<shown; const g=S('g',{opacity:on?1:.1,class:(on&&i===shown-1)?'pop':''}); svg.appendChild(g);
+    if(s.dir===0){ g.appendChild(S('rect',{x:L-70,y:s.y-16,width:140,height:30,rx:8,fill:'transparent',stroke:s.c,'stroke-dasharray':'4 3'})); txt(g,L,s.y+4,'IP 0.0.0.0',{fw:600,fill:s.c,mono:true}); txt(g,L+95,s.y+4,s.lab,{anchor:'start',fs:12.5,fw:700}); txt(g,L+95,s.y+20,s.sub,{anchor:'start',fs:11,fill:'var(--sub)'}); return; }
+    const x1=s.dir>0?L:R, x2=s.dir>0?R:L;
+    g.appendChild(S('line',{x1,y1:s.y,x2:x2-(s.dir>0?8:-8),y2:s.y,stroke:s.c,'stroke-width':1.8,'stroke-dasharray':s.dash||'','marker-end':'url(#arw)'}));
+    txt(g,(L+R)/2,s.y-8,s.lab,{fw:700,fs:13});
+    txt(g,(L+R)/2,s.y+18,s.sub,{fs:10.5,fill:'var(--sub)'});
+  });
+  const ipTxt=step===1?c.before:step===6?c.now:'0.0.0.0';
+  box(svg,L-74,362,148,30,{fill:step===1||step===6?'var(--pill)':'transparent',stroke:step===1||step===6?'var(--line)':'var(--bad)',dash:step===1||step===6?'':'4 3'});
+  txt(svg,L,382,`IP = ${ipTxt}`,{fw:600,fill:step===1||step===6?'var(--pill-ink)':'var(--bad)',fs:12,mono:true});
+}
+function drawDns2(holder,r,step){
+  holder.innerHTML='';
+  const v4=r.addrs.filter(isV4), v6=r.addrs.filter(a=>a.includes(':'));
+  const H=200+Math.max(v4.length,1)*34+(v6.length?34+v6.length*30:0);
+  const svg=S('svg',{viewBox:`0 0 640 ${H}`}); defs(svg); holder.appendChild(svg);
+  const via=r.server===LAST().gw||ipClass(r.server)==='private';
+  const a=grp(svg,'name'); box(a,10,20,170,70); txt(a,95,48,'내 노트북',{fw:700}); txt(a,95,70,`"${r.name} 주소?"`,{fs:11.5,mono:true,fill:'var(--text)'});
+  const b=grp(svg,'srv'); box(b,236,20,180,70); txt(b,326,46,via?'프런트 (114 중계)':'114 안내 (DNS)',{fw:700}); txt(b,326,68,maskIp(r.server||'—'),{fs:12,fw:600,mono:true}); txt(b,326,84,via?'통신사 DNS에 대신 물어봄':'',{fs:10.5,fill:'var(--sub)'});
+  const l1=S('g',{'data-k':'srv'}); svg.appendChild(l1); line(l1,180,55,236,55,{arrow:true,sw:1.6});
+  const c=grp(svg,'auth'); box(c,472,20,158,70,{dash:'5 4'}); txt(c,551,46,'원본 장부',{fw:700}); txt(c,551,66,r.auth?'원본에서 직접':'(권한 없는 응답)',{fs:11.5,fill:'var(--sub)'}); txt(c,551,82,r.auth?'':'중간에서 전해 들은 답',{fs:10.5,fill:'var(--sub)'});
+  const l2=S('g',{'data-k':'auth'}); svg.appendChild(l2); line(l2,416,55,472,55,{dash:'4 4',arrow:true,sw:1.4});
+  const ans=grp(svg,'ans',''); txt(ans,20,128,`답 · ${r.name}의 번지`,{anchor:'start',fw:700,fs:14});
+  let y=142;
+  const chip=(label,addr,tag,col)=>{ const g=S('g'); ans.appendChild(g); g.appendChild(S('rect',{x:20,y,width:600,height:26,rx:8,class:'chipbg',fill:'var(--panel)',stroke:'var(--line)'}));
+    txt(g,34,y+18,tag,{anchor:'start',fs:11,fw:600,fill:col,mono:true}); txt(g,150,y+18,addr,{anchor:'start',fs:12.5,fw:600,mono:true}); txt(g,606,y+18,label,{anchor:'end',fs:11,fill:'var(--sub)'}); y+=34; };
+  v4.forEach(x=>chip('지금 쓰는 IPv4 번지',x,'IPv4','var(--accent)'));
+  if(v6.length){ y+=4; v6.forEach(x=>chip('새 주소 체계 (사실상 무한)',x,'IPv6','var(--sub)')); }
+  const ft=grp(svg,'foot',''); txt(ft,20,y+18,v4.length>1?'번지가 여러 개 = 손님을 여러 서버로 나눠 받는 중':'다른 지역·시간에 물어보면 다른 번지가 나올 수 있어요 (가까운 분점)',{anchor:'start',fs:12,fill:'var(--sub)'});
+  const order=['name','srv','auth','ans','foot']; const shown=new Set(order.slice(0,step));
+  focusSvg(svg,shown,order[step-1]);
+  const cur=svg.querySelector(`[data-k="${order[step-1]}"]`); if(cur) cur.classList.add('pop');
+}
+function drawTrace2(holder,r,upto,from){
+  holder.innerHTML='';
   const n=r.hops.length; const sp=Math.max(70,Math.min(90,(720-110)/Math.max(1,n-1))); const W=Math.max(720,110+(n-1)*sp), H=330;
-  const svg=S('svg',{viewBox:`0 0 ${W} ${H}`,style:W>720?`min-width:${Math.round(W*0.95)}px`:''}); defs(svg); h.appendChild(svg);
-  const gw=LAST_CFG?.r.gw||r.hops[0]?.ip;
-  const maxMs=Math.max(10,...r.hops.map(x=>x.avg||0));
+  const svg=S('svg',{viewBox:`0 0 ${W} ${H}`}); defs(svg); holder.appendChild(svg);
+  const gw=LAST().gw||r.hops[0]?.ip, maxMs=Math.max(10,...r.hops.map(x=>x.avg||0));
   const X=i=>52+i*sp, Y=110;
   svg.appendChild(S('path',{d:`M${X(0)},${Y} L${X(n-1)},${Y}`,stroke:'var(--line-strong)','stroke-width':1.5,'stroke-dasharray':'4 5'}));
-  // jump marker (biggest latency jump)
-  let jump=-1,jv=0; r.hops.forEach((x,i)=>{ if(i&&x.avg!=null){ const prev=[...r.hops.slice(0,i)].reverse().find(p=>p.avg!=null); if(prev&&x.avg-prev.avg>jv){jv=x.avg-prev.avg;jump=i;} } });
+  if(upto>=0) svg.appendChild(S('path',{d:`M${X(0)},${Y} L${X(upto)},${Y}`,stroke:'var(--accent)','stroke-width':2.2,opacity:.55}));
+  const m=LESSONS.trace.marks(r);
   r.hops.forEach((x,i)=>{
-    const [ic,lab,col]=hopKind(x,i,r.hops,r.dest,gw);
-    const g=grp(svg,'h'+x.n,'node');
+    const [,lab,col]=hopKind(x,i,r.hops,r.dest,gw);
+    const g=grp(svg,'h'+x.n,'node'); g.style.opacity=i<=upto?'':'.13';
+    if(i===upto) g.classList.add('hot');
     g.appendChild(S('circle',{cx:X(i),cy:Y,r:22,fill:'var(--panel)',stroke:col,'stroke-width':1.6,'stroke-dasharray':x.ip?'':'3 3',class:'box'}));
     txt(g,X(i),Y+5.5,String(x.n).padStart(2,'0'),{fs:14,fw:600,fill:col,mono:true});
     txt(g,X(i),Y+44,lab,{fs:10.5,fw:600,fill:col==='var(--sub)'?'var(--text)':col});
     txt(g,X(i),Y+60,x.ip?((x.ip===r.dest)?x.ip:maskIp(x.ip)):'* * *',{fs:9.5,fill:'var(--sub)',mono:true});
-    // latency bar
     const bh=x.avg!=null?Math.max(3,(x.avg/maxMs)*92):0, by=300;
     if(x.avg!=null){ g.appendChild(S('rect',{x:X(i)-12,y:by-bh,width:24,height:bh,rx:5,fill:col,opacity:col==='var(--accent)'?.85:.35}));
       txt(g,X(i),by-bh-6,x.avg<1?'<1ms':`${Math.round(x.avg)}ms`,{fs:10,fw:600,mono:true}); }
@@ -822,49 +808,122 @@ function drawTrace(r){
   });
   svg.appendChild(S('line',{x1:20,y1:300,x2:W-20,y2:300,stroke:'var(--line)'}));
   txt(svg,20,198,'RTT · 왕복 시간 (ms)',{anchor:'start',fs:10.5,fw:600,fill:'var(--sub)',mono:true});
-  if(jump>0&&jv>15){ const xm=(X(jump-1)+X(jump))/2; txt(svg,xm,22,`+${Math.round(jv)}ms`,{fs:12,fw:600,fill:'var(--accent)',mono:true}); txt(svg,xm,38,'먼 거리(바다 건너?) 구간',{fs:10.5,fill:'var(--sub)'}); svg.appendChild(S('line',{x1:xm,y1:44,x2:xm,y2:Y-26,stroke:'var(--accent)','stroke-width':1,'stroke-dasharray':'2 3'})); }
-  const env=S('g'); env.appendChild(S('circle',{r:12,fill:'var(--accent)',opacity:.18})); env.appendChild(S('circle',{r:6,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':2})); env.setAttribute('transform',`translate(${X(0)},${Y})`); svg.appendChild(env);
-  return {svg,env,X,Y,n};
-}
-async function animTrace(){
-  if(!LAST_TRACE) return; const id=++traceRun; const d=drawTrace(LAST_TRACE);
-  for(let i=0;i<d.n-1;i++){ const x0=d.X(i),x1=d.X(i+1),t0=performance.now(),dur=420;
-    await new Promise(res=>{ const f=now=>{ if(id!==traceRun) return res(); const p=Math.min(1,(now-t0)/dur); d.env.setAttribute('transform',`translate(${x0+(x1-x0)*p},${d.Y-Math.sin(p*Math.PI)*26})`); p<1?requestAnimationFrame(f):res(); }; requestAnimationFrame(f); });
-    await sleep(80);
-  }
-}
-function runTrace(){
-  const t=$('in-trace').value,msg=$('msg-trace');
-  if(!t.trim()){ msg.className='msg bad'; msg.textContent='결과를 붙여 넣거나 "샘플 결과 넣기"를 눌러 주세요.'; return; }
-  const r=parseTrace(t);
-  renderLines($('out-trace'),r.lines,{keep:r.dest?[r.dest]:[]});
-  $('out-trace').querySelectorAll('.ln.k').forEach(d=>{ const n=+d.dataset.k.slice(1); const hp=r.hops.find(x=>x.n===n); if(hp){ const [ic,lab]=hopKind(hp,r.hops.indexOf(hp),r.hops,r.dest,LAST_CFG?.r.gw||r.hops[0]?.ip); const c=document.createElement('span'); c.className='chip'; c.textContent=`→ ${lab}`; d.appendChild(c);} });
-  if(!r.hops.length){ msg.className='msg bad'; msg.textContent='홉 줄을 찾지 못했어요. tracert 결과 전체를 붙여 넣어 주세요.'; $('vz-trace').innerHTML=''; return; }
-  const to=r.hops.filter(x=>!x.ip).length;
-  msg.className='msg'; msg.textContent=`프런트를 포함해 ${r.hops.length}번 건넸어요.${to?` 그중 ${to}곳은 지나간다는 답장을 안 보냈어요(* * *).`:''}`;
-  LAST_TRACE=r; animTrace();
+  if(m.jump>0&&m.jv>15&&upto>=m.jump){ const xm=(X(m.jump-1)+X(m.jump))/2; const jg=S('g',{class:upto===m.cut[4]?'pop':''}); svg.appendChild(jg);
+    txt(jg,xm,22,`+${m.jv}ms`,{fs:12,fw:600,fill:'var(--accent)',mono:true}); txt(jg,xm,38,'먼 거리 구간',{fs:10.5,fill:'var(--sub)'}); jg.appendChild(S('line',{x1:xm,y1:44,x2:xm,y2:Y-26,stroke:'var(--accent)','stroke-width':1,'stroke-dasharray':'2 3'})); }
+  const env=S('g'); env.appendChild(S('circle',{r:12,fill:'var(--accent)',opacity:.18})); env.appendChild(S('circle',{r:6,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':2}));
+  const p0=Math.max(0,from), p1=Math.max(0,upto); env.setAttribute('transform',`translate(${X(p0)},${Y})`); svg.appendChild(env);
+  const id=++ANIM; (async()=>{ for(let i=p0;i<p1;i++){ const x0=X(i),x1=X(i+1),t0=performance.now(),dur=380;
+      await new Promise(res=>{ const f=now=>{ if(id!==ANIM) return res(); const p=Math.min(1,(now-t0)/dur); env.setAttribute('transform',`translate(${x0+(x1-x0)*p},${Y-Math.sin(p*Math.PI)*26})`); p<1?requestAnimationFrame(f):res(); }; requestAnimationFrame(f); }); } })();
 }
 
-/* ---------------- 공통 연결 ---------------- */
-const MISSIONS=[['cfg','01','내 객실 확인'],['renew','02','체크아웃 → 체크인'],['dns','03','114에 물어보기'],['trace','04','바깥 길 따라가기']];
-function show(k){ document.querySelectorAll('.mission').forEach(m=>m.classList.toggle('on',m.id==='m-'+k)); document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k)); if(k==='renew') playRenew(); if(k==='trace') animTrace(); }
-MISSIONS.forEach(([k,n,t])=>{ const b=document.createElement('button'); b.className='tab'; b.dataset.k=k; b.innerHTML=`<i>${n}</i>${t}`; b.onclick=()=>show(k); $('tabs').appendChild(b); });
-const RUN={cfg:()=>runCfg('cfg'),renew:runRenew,dns:runDns,trace:runTrace};
-const SAMPLE={cfg:()=>sampleCfg(false),renew:()=>SAMPLE_RENEW,dns:()=>SAMPLE_DNS,trace:()=>SAMPLE_TRACE};
-document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>RUN[b.dataset.run]());
-document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{ const k=b.dataset.sample; $('in-'+k).value=SAMPLE[k]().replace(/^\n/,''); IS_SAMPLE[k]=true; RUN[k](); });
-['cfg','renew','dns','trace'].forEach(k=>$('in-'+k).addEventListener('input',()=>{ IS_SAMPLE[k]=false; }));
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent='복사됨'; }catch(e){ b.textContent='직접 입력'; } setTimeout(()=>b.textContent='복사',1200); });
-$('mask').onchange=e=>{ MASK=e.target.checked; ['cfg','dns','trace','renew'].forEach(k=>{ if($('in-'+k).value.trim()) RUN[k](); }); };
-document.querySelectorAll('.mission').forEach(m=>linkHover(m));
-document.querySelectorAll('[data-focus]').forEach(c=>c.onchange=()=>$(c.dataset.focus).classList.toggle('focus',c.checked));
-$('play-renew').onclick=playRenew; $('play-trace').onclick=animTrace;
-drawRenew(6);
-show(MISSIONS.some(m=>m[0]===location.hash.slice(1))?location.hash.slice(1):'cfg');
-addEventListener('hashchange',()=>{const k=location.hash.slice(1); if(MISSIONS.some(m=>m[0]===k)) show(k);});
+/* ================= 화면 그리기 ================= */
+function snippetHtml(lines,keys,opt={}){
+  const pick=lines.filter(L=>L.k&&keys.includes(L.k)&&(!opt.sec||L.sec===opt.sec));
+  if(!pick.length) return '';
+  return `<div class="snip"><div class="snip-h"><span>터미널에서 이 줄</span></div>`+pick.map(L=>{
+    const raw=maskLine(L.raw,opt)||' '; const m=raw.match(/^(.*?[.:]\s*:\s?|.*?:\s+)(.*)$/);
+    const chg=opt.changed&&opt.changed.has({auto:'ip',dhcpOn:'dhcp',leaseStart:'lease',leaseEnd:'lease'}[L.k]||L.k);
+    return `<div class="sl${chg?' chg':''}">${m&&m[2]&&!/^\s*\d+\s/.test(raw)?`${esc(m[1].trimStart())}<span class="val">${esc(m[2])}</span>`:`<span class="val">${esc(raw.trim())}</span>`}</div>`; }).join('')+`</div>`;
+}
+function changedSet(){
+  const s=ST.cfg; if(!s||s.sample||!s.r.ok) return {set:new Set(),ch:new Map()};
+  const {ch}=diffSample('cfg',s.r); return {set:new Set(ch.keys()),ch};
+}
+function render(anim=true){
+  const Lx=LESSONS[CUR], st=ST[CUR], r=st.r, N=Lx.steps.length; STEP=Math.min(Math.max(1,STEP),N);
+  const step=Lx.steps[STEP-1], idx=ORDER.indexOf(CUR);
+  document.body.dataset.tint=Lx.tint;
+  history.replaceState(null,'',`#/${CUR}/${STEP}`);
+  document.querySelectorAll('.ltab').forEach(b=>b.classList.toggle('on',b.dataset.k===CUR));
+  $('crumb').innerHTML=`실습 <b>/</b> 4개 중 ${idx+1}번째 레슨`;
+  $('ltitle').textContent=Lx.title; $('ldesc').textContent=Lx.desc;
+  $('lchips').innerHTML=`<span class="chip">⏱ ${Lx.mins}</span><span class="chip t">${Lx.level}</span><span class="chip">${N}단계</span>`;
+  // 측정값 막대
+  const {set:chg}=CUR==='cfg'?changedSet():{set:new Set()};
+  let vals={}, curKeys=new Set(), shown=new Set();
+  if(CUR==='renew'){ const c=Lx.ctx(); vals=Lx.at(STEP,c); Lx.metrics.forEach(([k])=>shown.add(k)); (step.show||[]).forEach(k=>curKeys.add(k)); }
+  else if(CUR==='trace'){ const m=Lx.marks(r), up=step.hops<0?-1:m.cut[step.hops]; const h=up>=0?r.hops[up]:null;
+    vals={hop:up<0?`0 / ${m.n}`:`${up+1} / ${m.n}`, ms:h?(h.avg==null?'* * *':h.avg<1?'<1ms':Math.round(h.avg)+'ms'):'—', star:up<0?'—':`${r.hops.slice(0,up+1).filter(x=>!x.ip).length}곳`, dest:r.dest||'—'};
+    Lx.metrics.forEach(([k])=>shown.add(k)); curKeys=new Set(step.hops<0?['dest']:step.hops===3?['star']:['hop','ms']); }
+  else { Lx.steps.slice(0,STEP).forEach(s=>(s.show||[]).forEach(k=>shown.add(k))); (step.show||[]).forEach(k=>curKeys.add(k)); Lx.metrics.forEach(([k])=>vals[k]=Lx.mval(r,k)); }
+  $('metrics').style.setProperty('--mc',Lx.metrics.length);
+  $('metrics').innerHTML=Lx.metrics.map(([k,l])=>`<div class="met${shown.has(k)?'':' off'}${curKeys.has(k)?' cur':''}${chg.has(k)?' chg':''}"><div class="ml">${l}</div><div class="mv">${shown.has(k)?esc(vals[k]??'—'):'—'}</div></div>`).join('');
+  // 그림
+  const sc=$('scene'); const prevStep=+sc.dataset.step||0, prevLesson=sc.dataset.lesson;
+  if(CUR==='cfg'){ drawHotel(sc,r,chg); const sh=new Set(); Lx.steps.slice(0,STEP).forEach(s=>s.k&&sh.add(s.k)); focusSvg(sc.querySelector('svg'),sh,step.k); }
+  else if(CUR==='renew') drawRenew2(sc,STEP,Lx.ctx());
+  else if(CUR==='dns') drawDns2(sc,r,STEP);
+  else { const m=Lx.marks(r), up=step.hops<0?-1:m.cut[step.hops]; const pu=(prevLesson==='trace'&&anim&&prevStep&&prevStep<STEP)?(Lx.steps[prevStep-1].hops<0?0:m.cut[Lx.steps[prevStep-1].hops]):up; drawTrace2(sc,r,up,pu); }
+  sc.dataset.step=STEP; sc.dataset.lesson=CUR;
+  $('legend').innerHTML=Lx.legend.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+  // 단계 표시줄
+  $('sp-count').textContent=`${N}단계 중 ${STEP}단계`;
+  $('dots').innerHTML=Lx.steps.map((s,i)=>`<button class="ds${i+1<STEP?' done':''}${i+1===STEP?' cur':''}" data-i="${i+1}" title="${esc(s.t)}"><b>${i+1}</b><small>${esc(s.t.split(' · ')[0])}</small></button>`).join('');
+  // 단계 카드
+  const ctx=CUR==='renew'?Lx.ctx():CUR==='trace'?Lx.marks(r):null;
+  let lines='';
+  if(CUR==='cfg') lines=snippetHtml(r.lines,step.lines||[],{sec:r.sec,names:true,v6:true,changed:chg});
+  else if(CUR==='renew') lines=step.linesFrom==='cfg'?snippetHtml(LAST().lines,step.cfgLines,{sec:LAST().sec}):snippetHtml(r.lines,step.lines||[],{sec:r.sec});
+  else if(CUR==='dns') lines=snippetHtml(r.lines,step.lines||[],{keep:r.addrs});
+  else { const m=ctx; let keys=step.lines||[]; if(step.hops>=0){ const a=step.hops===1?0:m.cut[step.hops-1]+1, b=m.cut[step.hops]; keys=r.hops.slice(a,b+1).map(h=>'h'+h.n); if(!keys.length) keys=['h'+r.hops[b].n]; } lines=snippetHtml(r.lines,keys,{keep:r.dest?[r.dest]:[]}); }
+  const diff=[]; if(CUR==='cfg') (step.show||[]).forEach(k=>diff.push(`${Lx.metrics.find(m=>m[0]===k)[1]}: ${vals[k]}${k==='ip'&&!hotelInfo(r).auto?` (${hotelInfo(r).room}호)`:''}`));
+  if(CUR==='renew'){ const pv=STEP>1?Lx.at(STEP-1,ctx):null; if(pv) Lx.metrics.forEach(([k,l])=>{ if(pv[k]!==vals[k]) diff.push(`${l}: ${pv[k]} → ${vals[k]}`); }); }
+  if(CUR==='dns') (step.show||[]).forEach(k=>diff.push(`${Lx.metrics.find(m=>m[0]===k)[1]}: ${vals[k]}`));
+  if(CUR==='trace'&&step.hops>0) diff.push(`지나간 곳: ${vals.hop}`,`이번 구간: ${vals.ms}`);
+  const nextT=STEP<N?Lx.steps[STEP].t:(idx<ORDER.length-1?`다음 레슨: ${LESSONS[ORDER[idx+1]].title}`:'개념 03 · 공유기 추가');
+  $('stepcard').innerHTML=`<div class="sc-h"><span>${STEP} / ${N}단계</span><span class="stag">${step.tag}</span></div>
+    <h2>${esc(step.t)}</h2>
+    ${step.cmd?`<div class="cmd"><code>${step.cmd}</code><button data-copy="${step.cmd}">복사</button></div>`:''}
+    <div class="body">${step.body(r,ctx)}</div>
+    ${step.warn?`<div class="warn">${step.warn}</div>`:''}
+    ${lines}
+    ${diff.length?`<div class="diff"><div class="dh">달라진 점</div><ul>${diff.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
+    <div class="tip"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><div><b class="tl">호텔로 보면</b>${step.tip}</div></div>
+    <div class="navb"><button class="nb prev" ${STEP===1&&idx===0?'disabled':''}>← 뒤로</button><button class="nb next"><span>다음: ${esc(nextT)}</span><span>→</span></button></div>
+    <div class="keys"><kbd>←</kbd> <kbd>→</kbd> 단계 · <kbd>R</kbd> 다시 보기</div>`;
+  $('stepcard').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent='복사됨'; }catch(e){ b.textContent='직접 입력'; } setTimeout(()=>b.textContent='복사',1200); });
+  $('stepcard').querySelector('.prev').onclick=()=>go(-1); $('stepcard').querySelector('.next').onclick=()=>go(1);
+  if(anim){ const sc2=$('stepcard'); sc2.classList.remove('in'); void sc2.offsetWidth; sc2.classList.add('in'); }
+  if(anim){ const sd=document.querySelector('.side'); if(sd&&sd.scrollTop>0) sd.scrollTo({top:0,behavior:'smooth'}); }
+  // 배울 내용
+  $('learn').innerHTML=Lx.learn.map(([t,s])=>`<li class="${STEP>=s?'on':''}"><span class="ck"></span>${esc(t)}</li>`).join('');
+}
+function renderMine(){
+  const Lx=LESSONS[CUR], st=ST[CUR];
+  $('mine-cmds').innerHTML=Lx.cmds.map(c=>`<div class="cmd"><code>${c}</code><button data-copy="${c}">복사</button></div>`).join('');
+  $('mine-cmds').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent='복사됨'; }catch(e){ b.textContent='직접 입력'; } setTimeout(()=>b.textContent='복사',1200); });
+  $('in').placeholder=Lx.placeholder; $('in').value=st.sample?'':st.text;
+  $('mine-state').innerHTML=st.sample?`<span class="pill">샘플 결과로 보는 중</span>`:`<span class="pill mine">내 결과로 보는 중</span>`;
+  $('msg').className='msg'; $('msg').textContent='';
+  if(CUR==='cfg'&&!st.sample){ const {ch}=changedSet(); $('mine-state').innerHTML+=ch.size?[...ch].map(([k,c])=>`<span class="cg">${c.lab}: ${k==='mac'?maskMac2(c.from):c.from||'없음'} → ${k==='mac'?maskMac2(c.to):k==='dns'?c.to.split(',').map(maskIp).join(', '):c.to||'없음'}</span>`).join(''):'<span class="cg same">샘플과 같은 값</span>'; }
+  const out=$('fullout'); const r=st.r;
+  renderLines(out,r.lines||[],CUR==='cfg'?{names:true,v6:true,sec:r.sec,changed:changedSet().set}:CUR==='dns'?{keep:r.addrs}:CUR==='trace'?{keep:r.dest?[r.dest]:[]}:{sec:r.sec});
+}
+function load(k,text,sample){ const Lx=LESSONS[k]; const r=Lx.parse(text); if(!Lx.ok(r)) return false; ST[k]={text,r,sample}; return true; }
+function go(d){ const N=LESSONS[CUR].steps.length, idx=ORDER.indexOf(CUR);
+  if(STEP+d>N){ if(idx<ORDER.length-1){ CUR=ORDER[idx+1]; STEP=1; renderMine(); render(); window.scrollTo({top:0,behavior:'smooth'}); } else location.href='iptime-dhcp-gateway.html#ext'; return; }
+  if(STEP+d<1){ if(idx>0){ CUR=ORDER[idx-1]; STEP=LESSONS[CUR].steps.length; renderMine(); render(); } return; }
+  STEP+=d; render(); }
+function openLesson(k,s=1){ if(!LESSONS[k]) return; CUR=k; STEP=s; renderMine(); render(); }
+
+/* ================= 시작 ================= */
+ORDER.forEach(k=>load(k,LESSONS[k].sample().replace(/^\n/,''),true));
+$('ltabs').innerHTML=ORDER.map(k=>`<button class="ltab" data-k="${k}" data-tint="${LESSONS[k].tint}"><i>${LESSONS[k].n}</i>${LESSONS[k].title}</button>`).join('');
+$('ltabs').onclick=e=>{ const b=e.target.closest('.ltab'); if(b) openLesson(b.dataset.k,1); };
+$('dots').onclick=e=>{ const b=e.target.closest('.ds'); if(b){ STEP=+b.dataset.i; render(); } };
+$('run').onclick=()=>{ const t=$('in').value; if(!t.trim()){ $('msg').className='msg bad'; $('msg').textContent='결과를 붙여 넣어 주세요.'; return; }
+  if(!load(CUR,t,false)){ $('msg').className='msg bad'; $('msg').textContent=LESSONS[CUR].bad; return; }
+  renderMine(); render(); $('msg').textContent='내 결과로 다시 그렸어요. 단계를 넘기며 내 값을 확인해 보세요.'; $('run').blur(); };
+$('reset').onclick=()=>{ load(CUR,LESSONS[CUR].sample().replace(/^\n/,''),true); renderMine(); render(); };
+$('replay').onclick=()=>{ $('scene').dataset.step=0; render(true); };
+$('mask').onchange=e=>{ MASK=e.target.checked; renderMine(); render(false); };
+document.addEventListener('keydown',e=>{ if(/TEXTAREA|INPUT/.test(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); go(1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); } else if(e.key==='r'||e.key==='R'){ $('replay').click(); } });
 document.querySelector('.themebtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('nl-theme',r.dataset.theme)}catch(e){}};
-/* 처음엔 샘플로 채워서 보여 주기 */
-$('in-cfg').value=sampleCfg(false).replace(/^\n/,''); IS_SAMPLE.cfg=true; runCfg('cfg');
+function fromHash(){ const h=location.hash.replace(/^#\/?/,'').split('/'); return LESSONS[h[0]]?[h[0],+h[1]||1]:['cfg',1]; }
+addEventListener('hashchange',()=>{ const [k,s]=fromHash(); if(k!==CUR||s!==STEP) openLesson(k,s); });
+{ const [k,s]=fromHash(); openLesson(k,s); }
+
 </script>
 </body>
 </html>
