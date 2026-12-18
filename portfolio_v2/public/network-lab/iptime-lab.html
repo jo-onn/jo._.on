@@ -223,6 +223,9 @@ svg text{font-family:var(--font)} svg text.mn{font-family:var(--mono)}
 .stage{container-type:inline-size;overflow-y:auto}
 .stage>*{flex-shrink:0}
 .scene{flex:1 0 0;min-height:min(52cqw,48vh)}
+/* 장면 뒤 흰 상자 제거 */
+.scene{background:none;border:0;padding:0}
+.scene::before{display:none}
 @media (max-width:1000px){.lesson{grid-template-columns:minmax(0,1fr)}.stage{overflow:visible}.scene{flex:none}.scene svg{height:auto}.side{overflow:visible}}
 @media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.ds small{display:none}.scene{justify-content:flex-start}.scene svg{min-width:660px;max-height:none}.stage{padding:16px}}
 </style>

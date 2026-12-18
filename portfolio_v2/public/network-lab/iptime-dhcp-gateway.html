@@ -552,6 +552,9 @@ pre{background:var(--term);color:var(--term-ink);border:0;border-radius:12px}
 #glossary>.spanel>*,#glossary .hv>*{flex-shrink:0}
 #glossary .hv{container-type:inline-size}
 #hvSvg{min-height:min(42cqw,38vh)}
+/* 장면 뒤 흰 상자 제거: 망 그림 자체가 화면이 되게 */
+.stage{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#hvSvg{background:none!important;border:0!important}
 @media (max-width:1000px){.appmain{overflow:visible}#sim{display:block}.simwrap{grid-template-columns:minmax(0,1fr)!important}.simmain>.spanel{overflow:visible}.stage{flex:none}#svg{height:auto!important}#glossary{overflow:visible}.rcol{overflow:visible}#glossary>.spanel{height:auto;min-height:0;overflow:visible}#hvSvg{flex:none;height:auto;width:100%;min-height:0}}
 </style>
 </head>
