@@ -185,3 +185,10 @@ body.app{height:100vh;overflow:hidden}
   .appwrap{height:auto}
   .appwrap > .hdr{position:sticky;top:8px;z-index:30}
 }
+
+/* ===== 통 필드: 장면 영역 전체를 하나의 격자 바닥으로 ===== */
+.field{position:relative;isolation:isolate}
+.field::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234.64%22%20height%3D%2220%22%3E%3Cpath%20d%3D%22M0%2010%20L17.32%200%20L34.64%2010%20L17.32%2020%20Z%22%20fill%3D%22none%22%20stroke%3D%22rgba%2819%2C23%2C27%2C.10%29%22%20stroke-width%3D%221%22/%3E%3C/svg%3E") center/34.64px 20px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 52%,transparent 100%)}
+:root[data-theme=dark] .field::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234.64%22%20height%3D%2220%22%3E%3Cpath%20d%3D%22M0%2010%20L17.32%200%20L34.64%2010%20L17.32%2020%20Z%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.075%29%22%20stroke-width%3D%221%22/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .field::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234.64%22%20height%3D%2220%22%3E%3Cpath%20d%3D%22M0%2010%20L17.32%200%20L34.64%2010%20L17.32%2020%20Z%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.075%29%22%20stroke-width%3D%221%22/%3E%3C/svg%3E")}}

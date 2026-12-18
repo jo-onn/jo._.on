@@ -50,7 +50,6 @@ body[data-tint]{--accent:var(--ti);--accent-soft:color-mix(in oklab,var(--ti) 14
 .met.cur .ml{color:var(--ti)}
 .met.chg{background:var(--chg-soft)} .met.chg .mv{color:var(--chg-ink)}
 .scene{position:relative;border-radius:20px;background:var(--glass-strong);border:1px solid var(--edge);padding:10px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow-x:auto}
-.scene::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px;opacity:.45;pointer-events:none}
 .scene svg{position:relative;width:100%;height:auto;max-height:max(420px,calc(100vh - 520px));display:block}
 .sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
@@ -225,7 +224,6 @@ svg text{font-family:var(--font)} svg text.mn{font-family:var(--mono)}
 .scene{flex:1 0 0;min-height:min(52cqw,48vh)}
 /* 장면 뒤 흰 상자 제거 */
 .scene{background:none;border:0;padding:0}
-.scene::before{display:none}
 @media (max-height:820px) and (min-width:1001px){.scene{min-height:min(52cqw,66vh)}}
 @media (max-width:1000px){.lesson{grid-template-columns:minmax(0,1fr)}.stage{overflow:visible}.scene{flex:none}.scene svg{height:auto}.side{overflow:visible}}
 @media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.ds small{display:none}.scene{justify-content:flex-start}.scene svg{min-width:660px;max-height:none}.stage{padding:16px}}
@@ -245,7 +243,7 @@ svg text{font-family:var(--font)} svg text.mn{font-family:var(--mono)}
       <div class="lh"><div><div class="crumb" id="crumb"></div><h1 id="ltitle"></h1></div><div class="chips" id="lchips"></div></div>
       <p class="ldesc" id="ldesc"></p>
       <div class="metrics" id="metrics"></div>
-      <div class="scene" id="scene"></div>
+      <div class="scene field" id="scene"></div>
       <div class="sfoot"><div class="legend" id="legend"></div><button class="iconbtn" id="replay" title="다시 보기 (R)">↻</button></div>
       <div class="stepper"><div class="sp-h">이 레슨에서 <span id="sp-count"></span></div><div class="dots" id="dots"></div></div>
     </section>
@@ -745,9 +743,8 @@ function drawHotel2(holder,r,changed,stepIdx,shownKeys,curKey){
   const show=k=>shownKeys.has(k)||k===curKey;
   // 구역
   svg.insertAdjacentHTML('afterbegin','<defs><pattern id="isoG2" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0,10 L17.32,0 L34.64,10 L17.32,20 Z" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs>');
-  svg.appendChild(S('rect',{x:14,y:14,width:470,height:442,rx:22,class:'zone lan'+(curKey==='mask'?' hotz':'')}));
-  svg.appendChild(S('rect',{x:496,y:14,width:350,height:442,rx:22,class:'zone wan'}));
-  svg.appendChild(S('rect',{x:14,y:14,width:832,height:442,rx:22,fill:'url(#isoG2)'}));
+  // 통 필드: 구역 상자 없음. 서브넷 단계에서만 '우리 호텔' 바닥을 빛나게 표시
+  if(curKey==='mask') svg.appendChild(S('polygon',{points:'40,272 256,147 472,272 256,397',class:'zone lan hotz'}));
   pill(svg,30,28,'LAN','우리 호텔 · 사설망',{cls:'zl'}); pill(svg,622,28,'WAN','바깥 도시',{cls:'zl'});
   // 길 (개념 페이지와 같은 도로·와이파이)
   const road=(d,bad,k)=>{ const G=S('g'); if(k) G.dataset.k=k; svg.appendChild(G); G.appendChild(S('path',{d,class:'road2'})); G.appendChild(S('path',{d,class:'roadline2'+(bad?' bad':'')})); return G; };
