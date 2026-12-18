@@ -1,0 +1,117 @@
+/* ==========================================================
+   Network Lab · 레슨 공통 컴포넌트 (개념 · 실습 공용)
+   - 장 머리, 하단 범례·조작 버튼, 단계 표시줄, 오른쪽 단계 카드,
+     '호텔로 보면' 팁, 이동 버튼, 보조 카드를 한 벌로 맞춰요.
+   - 페이지 <style> 뒤에 불러와서 같은 이름의 옛 규칙을 덮어써요.
+   ========================================================== */
+
+/* ---------- 장 머리 ---------- */
+.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.crumb{font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.crumb b{color:var(--ti);font-weight:600}
+.lh h1{margin:4px 0 6px;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.025em;line-height:1.2;color:var(--ink);font-weight:750}
+.chips,.hchips{display:flex;gap:6px;flex-wrap:wrap;padding-top:6px}
+.chip,.hchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;padding:5px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);box-shadow:var(--shadow);line-height:1.2}
+.chip.t,.hchip.t{background:var(--t);color:var(--ti);border-color:transparent}
+.ldesc{margin:0 0 12px;font-size:14px;color:var(--text)}
+
+/* ---------- 부(파트) 고르기: 같은 장 안의 큰 묶음 ---------- */
+.partbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.partbar .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.partbar .seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:650;color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer}
+.partbar .seg button:hover{color:var(--ink)}
+.partbar .seg button.on{background:var(--glass-strong);color:var(--ti);box-shadow:var(--shadow)}
+
+/* ---------- 장면 아래: 범례 + 조작 버튼 ---------- */
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:10px;flex-wrap:nowrap}
+.legend{flex:1;min-width:0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);padding:0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0}
+.legend .note{color:var(--sub);opacity:.85}
+.ictrl{flex:none;display:flex;gap:6px;align-items:center;margin-left:auto}
+.ictrl .btn,.iconbtn{height:34px;min-width:34px;border-radius:11px;display:inline-grid;place-items:center;border:1px solid var(--edge);background:var(--glass-strong);box-shadow:var(--shadow);color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;font-weight:650;padding:0 11px}
+.ictrl .btn:hover,.iconbtn:hover{border-color:var(--ti)}
+.ictrl .btn:disabled,.iconbtn:disabled{opacity:.4;cursor:default;border-color:var(--edge)}
+.ictrl .btn.on{background:var(--t);color:var(--ti);border-color:transparent}
+
+/* ---------- 단계 표시줄 ---------- */
+.stepper{margin-top:10px;padding:12px 16px 10px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.sp-h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink)}
+.sp-h span{font-family:var(--mono);font-weight:500;color:var(--sub);font-size:11.5px}
+.stepper .dots{display:flex;align-items:flex-start;margin:12px 0 0;gap:0}
+.stepper .ds{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.stepper .ds::before{content:'';position:absolute;top:15px;left:-50%;right:50%;height:2px;background:var(--line-strong)}
+.stepper .ds:first-child::before{display:none}
+.stepper .ds.done::before,.stepper .ds.cur::before{background:var(--ti)}
+.stepper .ds b{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600;background:var(--panel);border:1.5px solid var(--line-strong);color:var(--sub);transition:transform .2s}
+.stepper .ds.done b{background:var(--t);border-color:var(--ti);color:var(--ti)}
+.stepper .ds.cur b{background:var(--ti);border-color:var(--ti);color:var(--on-ti);transform:scale(1.14);box-shadow:0 0 0 5px color-mix(in oklab,var(--ti) 18%,transparent)}
+.stepper .ds small{font-size:11px;color:var(--sub);text-align:center;line-height:1.3;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
+.stepper .ds.cur small{opacity:1;color:var(--ink);font-weight:650}
+/* 양 끝 단계 이름이 카드 밖으로 넘치지 않게 */
+.stepper .ds:first-child small{transform:translateX(calc(50% - 15px))}
+.stepper .ds:last-child small{transform:translateX(calc(-50% + 15px))}
+.stepper .ds:hover b{border-color:var(--ti)}
+
+/* ---------- 오른쪽 카드 ---------- */
+.card2,.rcol .card{padding:18px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.card2 h3,.rcol .card h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.card2 h3 small,.rcol .card h3 small{font-weight:500;color:var(--sub)}
+.sc-h,.explain .stepno{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.stag,.explain .stepno .hchip{font-family:var(--font);font-size:11px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--t);color:var(--ti);border:0;box-shadow:none}
+#stepcard h2,.rcol .explain h2{margin:10px 0 10px;font-size:21px;letter-spacing:-.02em;line-height:1.3;color:var(--ink);font-weight:750}
+#stepcard.in,.explain.in{animation:cin .35s ease}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}}
+.body,#stext{font-size:14px;line-height:1.7;color:var(--text)}
+.body p,#stext p{margin:0 0 8px}
+.body code,.diff code,#stext code,.rcol .card code{font-family:var(--mono);font-size:12.5px;background:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:6px;color:var(--ink)}
+.body b,#stext b{color:var(--ink)}
+
+/* '호텔로 보면' / '실제로는' 팁 */
+.tip,.analogy{margin:14px 0 0;display:flex;gap:11px;padding:12px 14px;border-radius:16px;background:var(--t);color:var(--ink);font-size:13px;line-height:1.6}
+.tip .tic,.analogy .tic{flex:0 0 28px;height:28px;border-radius:9px;background:var(--glass-strong);display:grid;place-items:center;color:var(--ti)}
+.tip .tic svg,.analogy .tic svg{width:16px;height:16px}
+.tip .tl,.analogy .tl{display:block;font-size:11px;font-weight:700;color:var(--ti);margin-bottom:1px}
+.tip.real{background:var(--muted)}
+.tip.real .tl{color:var(--sub)}
+.tip.real code{font-family:var(--mono);font-size:12px}
+
+/* 이동 버튼 */
+.navb{display:flex;gap:8px;margin-top:16px}
+.nb,.navb .btn{border:1px solid var(--edge);background:var(--glass-strong);box-shadow:var(--shadow);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:10px;line-height:1.35}
+.nb:hover,.navb .btn:hover{border-color:var(--ti)}
+.nb:disabled,.navb .btn:disabled{opacity:.4;cursor:default}
+.nb.next,.navb .btn.primary{flex:1;justify-content:space-between;background:var(--ti);border-color:var(--ti);color:var(--on-ti);text-align:left;box-shadow:0 10px 24px -12px var(--ti)}
+.keys{margin-top:10px;font-size:11px;color:var(--sub)}
+kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:var(--glass-strong);color:var(--ink)}
+
+/* 배울 내용 */
+.learn{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:5px 0;color:var(--text)}
+.learn .ck{flex:0 0 17px;height:17px;border-radius:5px;border:1.5px solid var(--line-strong);margin-top:2px;display:grid;place-items:center}
+.learn li.on{color:var(--ink)}
+.learn li.on .ck{background:var(--ti);border-color:var(--ti)}
+.learn li.on .ck::after{content:'';width:8px;height:4px;border:2px solid var(--on-ti);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+/* 관련 용어 칩 */
+.relterms{display:flex;flex-wrap:wrap;gap:6px}
+.relterms .chipbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;margin:0;box-shadow:none}
+.relterms .chipbtn:hover{border-color:var(--ti)}
+.golink{margin-top:12px;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--ti);cursor:pointer}
+.golink:hover{text-decoration:underline}
+
+/* ---------- 강조색 위 글자색 (밝은 모드 흰색 / 어두운 모드 짙은색) ---------- */
+:root{--on-ti:#fff}
+:root[data-theme=dark]{--on-ti:#11141a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-ti:#11141a}}
+
+/* ---------- 어두운 모드 다듬기 ---------- */
+/* 다음 버튼: 밝은 파스텔 덩어리 대신 은은한 색 버튼 */
+:root[data-theme=dark] .nb.next,:root[data-theme=dark] .navb .btn.primary{background:color-mix(in oklab,var(--ti) 24%,var(--panel));border-color:color-mix(in oklab,var(--ti) 55%,transparent);color:var(--ti);box-shadow:none}
+:root[data-theme=dark] .nb.next:hover,:root[data-theme=dark] .navb .btn.primary:hover{background:color-mix(in oklab,var(--ti) 32%,var(--panel))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .nb.next,:root:not([data-theme=light]) .navb .btn.primary{background:color-mix(in oklab,var(--ti) 24%,var(--panel));border-color:color-mix(in oklab,var(--ti) 55%,transparent);color:var(--ti);box-shadow:none}
+  :root:not([data-theme=light]) .nb.next:hover,:root:not([data-theme=light]) .navb .btn.primary:hover{background:color-mix(in oklab,var(--ti) 32%,var(--panel))}
+}
+
+@media (max-width:760px){.stepper .ds small{display:none}.sfoot{flex-wrap:wrap}}
