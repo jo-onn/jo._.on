@@ -129,3 +129,59 @@ a:hover > .arw, a:hover .foot-r .arw{background:var(--accent);color:#fff;border-
   .fcards{grid-template-columns:1fr}
 }
 @media (max-width:640px){.pillnav{display:none}.hdr{grid-template-columns:1fr auto}}
+
+/* ── 앱 화면 (개념·실습): 브라우저 크기에 맞춰 꽉 차게 ── */
+body.app{height:100vh;overflow:hidden}
+.appwrap{height:100vh;display:flex;flex-direction:column;gap:10px;padding:10px 14px 12px}
+.appwrap > .hdr{position:relative;top:0;flex:0 0 auto;border-radius:20px;padding:6px 10px}
+.appbody{flex:1;min-height:0;display:grid;grid-template-columns:var(--sbw) minmax(0,1fr);gap:12px}
+:root{--sbw:clamp(232px,14.5vw,300px);--rw:clamp(340px,23vw,470px)}
+.appmain{min-width:0;min-height:0;display:flex;flex-direction:column}
+.cs-toggle{display:none;width:36px;height:36px;border-radius:12px;border:1px solid var(--edge);background:var(--glass-strong);box-shadow:var(--shadow);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.cs-toggle svg{width:18px;height:18px}
+.hdr .lefty{display:flex;align-items:center;gap:8px;min-width:0}
+
+/* 코스 목록 */
+#course{min-height:0;display:flex;flex-direction:column;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);padding:14px 10px 10px;overflow:hidden}
+.cs-h{display:flex;justify-content:space-between;align-items:center;padding:2px 8px 10px}
+.cs-t{display:flex;align-items:center;gap:8px;font-weight:750;font-size:14px;color:var(--ink)}
+.cs-t svg{width:18px;height:18px;fill:var(--ink)}
+.cs-n{font-family:var(--mono);font-size:10.5px;color:var(--sub)}
+.cs-list{flex:1;min-height:0;overflow:auto;padding:0 2px}
+.cs-g{margin:2px 0}
+.cs-g summary{list-style:none;display:flex;align-items:center;gap:9px;padding:8px 8px;border-radius:12px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.cs-g summary::-webkit-details-marker{display:none}
+.cs-g summary::before{content:'›';width:12px;color:var(--sub);font-size:14px;transition:transform .15s;display:inline-block;text-align:center}
+.cs-g[open] summary::before{transform:rotate(90deg)}
+.cs-g summary:hover{background:var(--muted)}
+.cs-g summary b{flex:1;font-weight:700}
+.cs-f svg{width:18px;height:18px;display:block}
+.cs-g[data-tint=sand] .cs-f svg{fill:var(--t-sand-ink)} .cs-g[data-tint=sky] .cs-f svg{fill:var(--t-sky-ink)}
+.cs-k{font-family:var(--mono);font-size:10.5px;color:var(--sub)}
+.cs-g ul{list-style:none;margin:2px 0 6px 18px;padding:0 0 0 10px;border-left:1px solid var(--line-strong)}
+.cs-i{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:10px;text-decoration:none;font-size:13px;color:var(--text);margin:1px 0}
+.cs-i:hover{background:var(--muted);color:var(--ink)}
+.cs-d{width:15px;height:15px;flex:0 0 15px;color:var(--sub)} .cs-d svg{width:15px;height:15px;display:block}
+.cs-i.done .cs-d{color:var(--ok)}
+.cs-x{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-x i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--sub);margin-right:7px}
+.cs-i.on{background:var(--t,var(--t-sky));color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--ti,var(--t-sky-ink))}
+.cs-i.on .cs-x i{color:var(--ti,var(--t-sky-ink))}
+.cs-foot{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 12px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--edge);text-decoration:none;font-size:12.5px;font-weight:700;color:var(--ink)}
+.cs-bar{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden} .cs-bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.cs-foot b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--sub)}
+.cs-arr{color:var(--sub)}
+
+/* 좁은 화면: 코스 목록은 서랍으로 */
+@media (max-width:1280px){
+  .appbody{grid-template-columns:minmax(0,1fr)}
+  .cs-toggle{display:grid}
+  #course{position:fixed;left:12px;top:76px;bottom:12px;width:290px;z-index:45;transform:translateX(calc(-100% - 24px));transition:transform .25s cubic-bezier(.4,0,.2,1);background:var(--glass-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  body.cs-open #course{transform:none}
+}
+/* 더 좁으면: 화면 고정 대신 위에서 아래로 스크롤 */
+@media (max-width:1000px){
+  body.app{height:auto;overflow:auto}
+  .appwrap{height:auto}
+  .appwrap > .hdr{position:sticky;top:8px;z-index:30}
+}
