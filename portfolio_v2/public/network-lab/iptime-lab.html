@@ -219,6 +219,10 @@ svg text{font-family:var(--font)} svg text.mn{font-family:var(--mono)}
 .scene svg{width:100%;height:100%;max-height:none!important;min-height:0}
 .side{position:static!important;max-height:none!important;min-height:0;overflow:auto;margin:0;padding:0 2px 4px}
 .hdr .sw{margin:0 6px 0 0;font-size:12px}
+/* 짧은 화면: 장면이 너비 대비 일정 크기 아래로 줄지 않게, 넘치면 패널 안에서 스크롤 */
+.stage{container-type:inline-size;overflow-y:auto}
+.stage>*{flex-shrink:0}
+.scene{flex:1 0 0;min-height:min(52cqw,48vh)}
 @media (max-width:1000px){.lesson{grid-template-columns:minmax(0,1fr)}.stage{overflow:visible}.scene{flex:none}.scene svg{height:auto}.side{overflow:visible}}
 @media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.ds small{display:none}.scene{justify-content:flex-start}.scene svg{min-width:660px;max-height:none}.stage{padding:16px}}
 </style>
