@@ -1,0 +1,50 @@
+/* Network Lab 공통 디자인 토큰 · 상단 바
+   색·글꼴·그림자는 여기 한 곳에서만 바꿔요. */
+@font-face{font-family:'Geist Mono';src:url(fonts/GeistMono-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#e2e6e9; --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.9); --edge:rgba(255,255,255,.85);
+  --panel:#ffffff; --muted:rgba(20,32,40,.05);
+  --ink:#13171b; --text:#596168; --sub:#868e94; --line:rgba(20,32,40,.1); --line-strong:rgba(20,32,40,.18);
+  --accent:#5b63e6; --accent-soft:rgba(91,99,230,.1); --glow:rgba(91,99,230,.15);
+  --pill:#e8e9fb; --pill-ink:#3f46c4; --hl:#5b63e6; --hl-ink:#ffffff;
+  --chg:#e5a00d; --chg-soft:rgba(229,160,13,.14); --chg-ink:#7a5200;
+  --lan:rgba(91,99,230,.045); --lan-edge:rgba(91,99,230,.22); --wan:rgba(20,32,40,.03); --wan-edge:rgba(20,32,40,.12);
+  --ok:#1f9d6e; --warn:#d9822b; --bad:#d64545; --term:#16191d; --term-ink:#c9cfd5; --term-val:#b3baff; --draw:#2c3440; --draw-soft:#8b95a0;
+  --bt:#ffffff; --bl:#eef1f4; --br:#dde3e8; --win:#cbd4dd; --win2:#bcc7d1; --door:#7d8994; --floor:#f4f6f8;
+  --desk0:#a7b0b9; --desk1:#8c97a1; --desk2:#76818c; --road:#cfd6dc; --edge-draw:rgba(20,32,40,.28);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -26px rgba(38,52,62,.45),0 2px 6px -3px rgba(38,52,62,.12);
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Pretendard Variable',monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#15181b; --glass:rgba(44,49,54,.55); --glass-strong:rgba(52,58,64,.9); --edge:rgba(255,255,255,.08);
+    --panel:#23282d; --muted:rgba(255,255,255,.05);
+    --ink:#eef1f3; --text:#a2a9af; --sub:#737b82; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --accent:#8c9cf5; --accent-soft:rgba(140,156,245,.14); --glow:rgba(140,156,245,.12);
+    --pill:#2a2e55; --pill-ink:#c3c8ff; --hl:#8c9cf5; --hl-ink:#101326;
+    --chg:#f0b429; --chg-soft:rgba(240,180,41,.16); --chg-ink:#ffd77a;
+    --lan:rgba(140,156,245,.06); --lan-edge:rgba(140,156,245,.25); --wan:rgba(255,255,255,.025); --wan-edge:rgba(255,255,255,.1);
+    --term:#0e1113; --draw:#c9d0d7; --draw-soft:#6b747d;
+    --bt:#3a4148; --bl:#2c3238; --br:#23282d; --win:#4a535c; --win2:#56606a; --door:#151a1e; --floor:#2a3036;
+    --desk0:#5d6872; --desk1:#4b555e; --desk2:#3d464e; --road:#3a4148; --edge-draw:rgba(255,255,255,.18);
+    --shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -26px rgba(0,0,0,.8); }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(760px 440px at 96% -10%,var(--glow),transparent 70%),radial-gradient(600px 460px at -10% 60%,var(--glow),transparent 70%)}
+b,strong{color:var(--ink);font-weight:650}
+code,.mono{font-family:var(--mono)}
+a{color:inherit}
+/* 상단 바 */
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:0 0 auto}
+.top nav{display:flex;gap:2px;margin-left:auto}
+.top nav a,.top .home{text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text);padding:7px 13px;border-radius:999px}
+.top nav a:hover,.top .home:hover{color:var(--ink);background:var(--accent-soft)}
+.top nav a.on{background:var(--glass-strong);color:var(--ink);box-shadow:var(--shadow)}
+.top .home{border:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;color:var(--sub);text-transform:uppercase}
+.eyebrow .dot{width:6px;height:6px;box-shadow:none}
+@media (max-width:860px){.top nav a:not(.on){display:none}}
