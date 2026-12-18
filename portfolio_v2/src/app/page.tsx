@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, FileText, FlaskConical, Mail, PenLine, Route, Send, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, FlaskConical, Mail, Network, PenLine, Route, Send, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
 import { Tile } from "@/components/Tile";
 import { SeoulClock } from "@/components/SeoulClock";
@@ -59,6 +59,9 @@ export default function Home() {
               </SocialLink>
               <SocialLink href={site.social.linkedin} label="LinkedIn">
                 <LinkedinIcon />
+              </SocialLink>
+              <SocialLink href={site.social.tistory} label="Blog (Tistory)">
+                <PenLine className="h-4 w-4" />
               </SocialLink>
               <SocialLink href={`mailto:${site.email}`} label="Email">
                 <Mail className="h-4 w-4" />
@@ -202,16 +205,23 @@ export default function Home() {
           </span>
         </Tile>
 
-        {/* Blog (coming soon) */}
-        <Tile index={6} href={site.social.tistory} external ariaLabel="Blog on Tistory (opens in a new tab)" className="bg-card lg:col-span-2 lg:min-h-[240px] flex flex-col justify-between">
-          <span className="grid h-11 w-11 place-items-center rounded-full border border-line">
-            <PenLine className="h-5 w-5" />
-          </span>
+        {/* Network Lab — opens the hands-on networking pages in /public/network-lab */}
+        <Tile index={6} href={withBase("/network-lab/")} ariaLabel="Network Lab — learn how the internet works, hands-on" className="bg-card lg:col-span-2 lg:min-h-[240px] flex flex-col justify-between">
+          <div className="flex items-start justify-between">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent-grad text-accent-ink">
+              <Network className="h-5 w-5" />
+            </span>
+            <ArrowUpRight className="h-5 w-5 opacity-60 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100" />
+          </div>
           <div>
-            <p className={`text-muted ${eyebrow}`}><T en="Coming soon" ko="준비 중" /></p>
-            <h2 className={`${display} mt-1 text-4xl lg:text-[clamp(1.6rem,2.4vw,2.25rem)]`}>BLOG</h2>
+            <p className={`text-muted ${eyebrow}`}><T en="Hands-on lab" ko="네트워크 실습" /></p>
+            <h2 className={`${display} mt-1 text-4xl lg:text-[clamp(1.25rem,1.85vw,1.9rem)]`}>
+              NETWORK
+              <br />
+              <span className="text-accent-grad">LAB</span>
+            </h2>
             <p className="mt-2 inline-flex items-center gap-1 text-sm text-muted">
-              Tistory <ArrowUpRight className="h-3.5 w-3.5" />
+              <T en="Start the lab" ko="실습 시작" /> <ArrowRight className="h-3.5 w-3.5" />
             </p>
           </div>
         </Tile>
@@ -249,6 +259,21 @@ export default function Home() {
             </span>
           </div>
           <SeoulClock timeZone={site.now.timeZone} compact />
+        </Tile>
+
+        {/* ── Row 4 ─────────────────────────────────────────── */}
+
+
+        {/* Placeholder — the next section will go here */}
+        <Tile index={9} className="md:col-span-2 lg:col-span-12 lg:min-h-[200px] flex flex-col justify-between gap-6 border-dashed bg-transparent">
+          <span className="grid h-11 w-11 place-items-center rounded-full border border-dashed border-line text-muted">
+            <Sparkles className="h-5 w-5" />
+          </span>
+          <div>
+            <p className={`text-muted ${eyebrow}`}><T en="Next section" ko="다음 영역" /></p>
+            <h2 className={`${display} mt-1 text-4xl text-muted lg:text-[clamp(1.6rem,2.4vw,2.25rem)]`}>COMING SOON</h2>
+            <p className="mt-2 text-sm text-muted"><T en="Something new is on the way." ko="새로운 공간을 준비하고 있어요." /></p>
+          </div>
         </Tile>
 
       </div>
