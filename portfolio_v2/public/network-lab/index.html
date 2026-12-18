@@ -5,189 +5,320 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Network Lab · 호텔로 배우는 네트워크 기초</title>
 <meta name="description" content="IP, DHCP, 게이트웨이, NAT, 공유기 추가, 포트 포워딩을 호텔 비유와 ipTIME 실습으로 배우는 자료">
+<script>try{var t=localStorage.getItem('nl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="nl.css">
 <style>
-.wrap{max-width:1120px;margin:0 auto;padding:18px 24px 56px}
-.mono{font-family:var(--mono)}
-/* 히어로 */
-.hero{margin-top:22px;padding:54px 52px 48px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
-h1{margin:16px 0 14px;font-size:clamp(34px,4.4vw,52px);line-height:1.14;letter-spacing:-.025em;color:var(--ink);font-weight:700}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{margin:0 0 26px;font-size:16.5px;max-width:34em}
-.lead b{color:var(--ink);font-weight:600}
+/* ── 히어로 ── */
+.hero{position:relative;overflow:hidden;margin-top:22px;padding:56px 52px 50px;border-radius:32px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px;-webkit-mask:radial-gradient(70% 90% at 78% 50%,#000 10%,transparent 70%);mask:radial-gradient(70% 90% at 78% 50%,#000 10%,transparent 70%);opacity:.6;pointer-events:none}
+.hero > *{position:relative}
+.hero h1{margin:16px 0 14px;font-size:clamp(36px,4.6vw,58px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);font-weight:750}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),#9a6cf0 55%,#e0729a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 28px;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:var(--text);max-width:30em}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);padding:9px 18px 9px 9px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow);transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--accent);color:#fff;font-size:14px;box-shadow:0 4px 14px -4px var(--accent)}
-.btn.ghost{padding:9px 18px;background:transparent;box-shadow:none;border-color:var(--line)}
-.hero svg{width:100%;height:auto;display:block}
-/* 섹션 */
-.sec{margin-top:22px;padding:30px 32px 32px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
-.sh{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
-.num{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--sub);background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
-.sh h2{margin:2px 0 2px;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
-.sh p{margin:0;font-size:14px;color:var(--sub)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;text-decoration:none;border-radius:18px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
-a.card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 26px 50px -28px rgba(38,52,62,.55)}
-.thumb{height:178px;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.thumb.paper{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px}
-.thumb.term{background:var(--term);font-family:var(--mono);font-size:12px;color:#6f7780;place-items:stretch;padding:18px 22px;line-height:1.75}
-.thumb.term .k{color:var(--term-ink)} .thumb.term .v{color:#aab3ff;font-weight:600}
-.thumb.term .p{color:#7ee0b1}
-.thumb svg{width:86%;height:auto}
-.body{padding:20px 22px 20px;display:flex;flex-direction:column;flex:1}
-.meta{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--sub);text-transform:uppercase}
-.meta b{color:var(--accent);font-weight:600;margin-right:8px}
-.card h3{margin:8px 0 6px;font-size:21px;letter-spacing:-.015em;color:var(--ink)}
-.card p{margin:0 0 12px;font-size:14px}
-.card ul{list-style:none;margin:0 0 16px;padding:0;font-size:13.5px}
-.card li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-.card li span{font-family:var(--mono);font-size:11.5px;color:var(--sub);min-width:22px;padding-top:2px}
-.card code{font-family:var(--mono);font-size:12px;background:var(--accent-soft);color:var(--ink);padding:1px 6px;border-radius:6px}
-.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink)}
-.go i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--glass);border:1px solid var(--line);color:var(--accent);transition:background .15s,color .15s}
-a.card:hover .go i{background:var(--accent);color:#fff;border-color:var(--accent)}
-/* 순서 */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
-.step{padding:16px 18px;border-radius:16px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
-.step .meta{display:flex;justify-content:space-between}
-.step b{display:block;margin:6px 0 2px;font-size:16px;color:var(--ink)}
-.step span.d{font-size:13.5px}
-.foot{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--sub);padding:0 8px}
-.foot a{color:var(--sub)}
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding:34px 26px}.hero .art{display:none}
-  .cards,.steps{grid-template-columns:1fr}.sec{padding:24px 18px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.quick a{height:38px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink);background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.quick a i{width:8px;height:8px;border-radius:50%;background:var(--ti)}
+.quick a:hover{transform:translateY(-1px)}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+
+/* ── 개념: 가로 카드 ── */
+.plist{display:flex;flex-direction:column;gap:14px}
+a.pcard{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;text-decoration:none;border-radius:22px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
+a.pcard:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 28px 50px -30px rgba(38,52,62,.55)}
+.pthumb{position:relative;margin:10px;border-radius:16px;min-height:212px;padding:18px 20px;background:var(--t);overflow:hidden;color:var(--ink)}
+.pthumb::before{content:'';position:absolute;inset:0;background:linear-gradient(color-mix(in oklab,var(--ti) 9%,transparent) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,color-mix(in oklab,var(--ti) 9%,transparent) 1px,transparent 1px) 0 0/20px 20px}
+.pthumb > *{position:relative}
+.pt-top{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink)}
+.pt-top i{width:16px;height:16px;border-radius:5px;background:var(--ti);display:inline-block}
+.pt-top b{color:var(--ti)}
+.pt-h{margin-top:18px;font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.02em;max-width:9.5em}
+.pt-h em{font-style:normal;color:var(--ti)}
+.pt-s{margin-top:8px;font-family:var(--mono);font-size:10.5px;color:color-mix(in oklab,var(--ink) 60%,transparent);max-width:16em}
+.pt-by{position:absolute;left:20px;bottom:14px;font-family:var(--mono);font-size:10px;color:color-mix(in oklab,var(--ink) 55%,transparent)}
+.pt-by b{color:var(--ti)}
+.pt-art{position:absolute!important;right:10px;bottom:8px;width:52%;height:auto;max-height:86%}
+.pbody{padding:24px 26px 20px 14px;display:flex;flex-direction:column}
+.pmeta{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.pmeta b{color:var(--ink);font-weight:600}
+.pmeta .dash{width:22px;height:1.5px;background:var(--ti);border-radius:2px}
+.pbody h3{margin:8px 0 8px;font-size:clamp(20px,2vw,25px);letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+.pbody p{margin:0 0 14px;font-size:14.5px;color:var(--text)}
+.pbody .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:650;color:var(--ink)}
+
+/* ── 실습: 2열 카드 ── */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+a.gcard{display:flex;flex-direction:column;text-decoration:none;border-radius:22px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s}
+a.gcard:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 28px 50px -30px rgba(38,52,62,.55)}
+.gthumb{position:relative;margin:10px 10px 0;border-radius:16px;height:196px;background:var(--t);overflow:hidden;padding:22px 22px 0}
+.gthumb::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:var(--ti);opacity:.14;filter:blur(10px)}
+.term{position:relative;z-index:1;height:100%;border-radius:12px 12px 0 0;background:var(--term);box-shadow:0 20px 40px -18px rgba(0,0,0,.55);font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#6f7780;padding:0 16px}
+.term .bar{display:flex;gap:6px;align-items:center;height:30px;border-bottom:1px solid rgba(255,255,255,.06);margin:0 -16px 8px;padding:0 12px}
+.term .bar i{width:9px;height:9px;border-radius:50%;background:#3a3f46}
+.term .bar i:first-child{background:#ff6b5f}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px;font-size:10px;color:#6f7780}
+.term .p{color:#7ee0b1}.term .k{color:#c9cfd5}.term .v{color:var(--tv);font-weight:600}
+.gbody{padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.grow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gbody h3{margin:0;font-size:19px;letter-spacing:-.015em;color:var(--ink)}
+.gbody p{margin:0;font-size:13.5px;color:var(--text)}
+.gbody .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag.c{background:var(--t);color:var(--ti);border-color:transparent}
+
+/* ── 순서 ── */
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rcard{padding:22px 22px 24px;border-radius:22px;background:var(--glass-strong);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.rcard .lab{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--sub)}
+.rcard .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--t);color:var(--ti);font-family:var(--mono);font-size:12px;font-weight:700}
+.rcard h3{margin:14px 0 8px;font-size:21px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.rcard p{margin:0;font-size:14px}
+.ctarow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:36px 26px}.art{max-width:420px}
+  a.pcard{grid-template-columns:1fr}.pbody{padding:6px 22px 20px}
+  .grid2,.route{grid-template-columns:1fr}
+  .panel{padding:18px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><span class="dot"></span>NETWORK LAB</a>
-    <nav><a class="on" href="./">개요</a><a href="iptime-dhcp-gateway.html">01 개념</a><a href="iptime-lab.html">02 실습</a></nav>
-    <a class="home" href="../">홈 ↗</a>
+<div class="page">
+  <header class="hdr">
+    <a class="logo" href="./"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16.4M12 11.5l5.4 4.9"/></svg></span><span><b>NETWORK LAB</b><small>호텔로 배우는 네트워크</small></span></a>
+    <nav class="pillnav"><a class="on" href="#top">홈</a><span class="sep"></span><a href="#concept">개념</a><span class="sep"></span><a href="#lab">실습</a><span class="sep"></span><a href="#route">순서</a></nav>
+    <div class="tools"><a class="chipbtn" href="../">jo._.on ↗</a><button class="themebtn" type="button" aria-label="밝게/어둡게 전환"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="top">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Network basics · ipTIME hands-on</div>
+      <div class="eyebrow">네트워크 기초 · ipTIME 실습</div>
       <h1>호텔에 빗대어 배우는<br><em>네트워크 기초</em></h1>
-      <p class="lead">공유기(ipTIME)는 <b>호텔 프런트</b>, IP는 <b>객실 번호</b>, 공인 IP는 <b>호텔 주소</b>예요. 원리는 그림으로 보고, 실습은 내 노트북 결과로 직접 확인해요.</p>
+      <p class="sub">공유기는 호텔 프런트, IP는 객실 번호, 공인 IP는 호텔 주소. 원리는 그림으로 보고, 내 노트북 결과로 직접 확인해요.</p>
       <div class="cta">
-        <a class="btn" href="iptime-dhcp-gateway.html"><i>→</i>개념부터 보기</a>
+        <a class="btn" href="iptime-dhcp-gateway.html"><i class="arw">→</i>개념부터 보기</a>
         <a class="btn ghost" href="iptime-lab.html">바로 실습하기</a>
+      </div>
+      <div class="quick">
+        <a href="iptime-dhcp-gateway.html#dhcp" style="--ti:var(--t-mint-ink)"><i></i>DHCP</a>
+        <a href="iptime-dhcp-gateway.html#out" style="--ti:var(--t-sky-ink)"><i></i>GATEWAY</a>
+        <a href="iptime-dhcp-gateway.html#ext" style="--ti:var(--t-lilac-ink)"><i></i>NAT</a>
+        <a href="iptime-dhcp-gateway.html#pf" style="--ti:var(--t-peach-ink)"><i></i>PORT FWD</a>
       </div>
     </div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 360 260" fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <!-- 바닥 격자 -->
-        <g stroke="var(--draw-soft)" stroke-width=".6" opacity=".45">
-          <path d="M20 170 L180 82 L340 170 L180 258 Z"/><path d="M60 192 L220 104 M100 214 L260 126 M140 236 L300 148 M60 148 L220 236 M100 126 L260 214 M140 104 L300 192"/>
-        </g>
-        <!-- 호텔 -->
+      <svg viewBox="0 0 420 340" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <radialGradient id="plate" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="var(--glass-strong)"/><stop offset="1" stop-color="var(--glass-strong)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g stroke="var(--draw-soft)" stroke-width=".8" opacity=".5"><circle cx="200" cy="170" r="150"/><circle cx="200" cy="170" r="112" stroke-dasharray="2 5"/><circle cx="200" cy="170" r="74"/></g>
+        <circle cx="200" cy="170" r="120" fill="url(#plate)"/>
+        <ellipse cx="200" cy="268" rx="120" ry="16" fill="var(--ink)" opacity=".06"/>
         <g stroke="var(--draw)" stroke-width="1.3">
-          <path d="M70 168 L130 135 L190 168 L130 201 Z" fill="var(--glass-strong)"/>
-          <path d="M70 168 L70 88 L130 55 L190 88 L190 168" fill="none"/>
-          <path d="M70 88 L130 121 L190 88 M130 121 L130 201" fill="none"/>
-          <path d="M70 88 L130 121 L130 201 L70 168 Z" fill="var(--glass-strong)"/>
-          <path d="M130 121 L190 88 L190 168 L130 201 Z" fill="var(--glass)"/>
-          <path d="M70 88 L130 55 L190 88 L130 121 Z" fill="var(--glass-strong)"/>
+          <path d="M120 222 L180 189 L240 222 L180 255 Z" fill="var(--glass)"/>
+          <path d="M120 142 L180 175 L180 255 L120 222 Z" fill="var(--glass-strong)"/>
+          <path d="M180 175 L240 142 L240 222 L180 255 Z" fill="var(--glass)"/>
+          <path d="M120 142 L180 109 L240 142 L180 175 Z" fill="var(--glass-strong)"/>
         </g>
         <g stroke="var(--draw)" stroke-width="1">
-          <path d="M80 104 l14 8 v14 l-14 -8z M102 116 l14 8 v14 l-14 -8z M80 130 l14 8 v14 l-14 -8z"/>
-          <path d="M102 142 l14 8 v14 l-14 -8z" fill="var(--accent)" stroke="var(--accent)" fill-opacity=".28"/>
-          <path d="M144 124 l14 -8 v14 l-14 8z M166 112 l14 -8 v14 l-14 8z M144 150 l14 -8 v14 l-14 8z M166 138 l14 -8 v14 l-14 8z"/>
+          <path d="M130 160 l14 8 v14 l-14 -8z M152 172 l14 8 v14 l-14 -8z M130 186 l14 8 v14 l-14 -8z"/>
+          <path d="M152 198 l14 8 v14 l-14 -8z" fill="var(--accent)" stroke="var(--accent)" fill-opacity=".3"/>
+          <path d="M194 178 l14 -8 v14 l-14 8z M216 166 l14 -8 v14 l-14 8z M194 204 l14 -8 v14 l-14 8z M216 192 l14 -8 v14 l-14 8z"/>
         </g>
-        <!-- 바깥 가게 -->
-        <g stroke="var(--draw)" stroke-width="1.2">
-          <path d="M262 150 L290 135 L318 150 L290 165 Z" fill="var(--glass-strong)"/>
-          <path d="M262 150 v-30 l28 15 v30 M290 135 v0 M318 150 v-30 l-28 15 M262 120 l28 -15 l28 15" fill="none"/>
+        <g stroke="var(--t-peach-ink)" stroke-width="1.2">
+          <path d="M314 196 L338 183 L362 196 L338 209 Z" fill="var(--t-peach)"/>
+          <path d="M314 196 v-26 l24 13 v26 M362 196 v-26 l-24 13 M314 170 l24 -13 l24 13" fill="none"/>
         </g>
-        <!-- 경로 -->
-        <path d="M190 160 C 220 176, 240 168, 262 156" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 5"/>
-        <circle cx="228" cy="168" r="5" fill="var(--accent)"/><circle cx="228" cy="168" r="11" fill="var(--accent)" opacity=".15"/>
-        <g font-family="var(--mono)" font-size="9" fill="var(--sub)" stroke="none">
-          <text x="66" y="222">192.168.0.0/24</text><text x="256" y="186">142.250.x.x</text><text x="196" y="46">FRONT · 192.168.0.1</text>
+        <g stroke="var(--t-teal-ink)" stroke-width="1.2">
+          <path d="M300 96 L318 86 L336 96 L318 106 Z" fill="var(--t-teal)"/>
+          <path d="M300 96 v-18 l18 10 v18 M336 96 v-18 l-18 10 M300 78 l18 -10 l18 10" fill="none"/>
         </g>
-        <path d="M178 52 L140 66" stroke="var(--draw-soft)" stroke-width=".8"/>
+        <path d="M240 206 C 270 222, 292 214, 316 200" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <path d="M232 150 C 258 122, 280 108, 302 98" stroke="var(--t-teal-ink)" stroke-width="1.3" stroke-dasharray="3 5"/>
+        <circle r="5" fill="var(--accent)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M240 206 C 270 222, 292 214, 316 200"/></circle>
+        <g font-family="var(--mono)" font-size="9.5" fill="var(--sub)" stroke="none">
+          <text x="106" y="282">LAN 192.168.0.0/24</text><text x="300" y="232">OO피자 142.250.x.x</text><text x="292" y="58">114 · DNS</text><text x="60" y="112">FRONT · .1</text>
+        </g>
+        <path d="M104 116 L150 128" stroke="var(--draw-soft)" stroke-width=".8"/>
       </svg>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sh"><div class="num">01</div><div><h2>코스</h2><p>개념 페이지에서 원리를 보고, 실습 페이지에서 내 값으로 확인해요.</p></div></div>
-    <div class="cards">
-      <a class="card" href="iptime-dhcp-gateway.html">
-        <div class="thumb paper">
-          <svg viewBox="0 0 320 140" fill="none" stroke="var(--draw)" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
-            <rect x="14" y="40" width="70" height="56" rx="10" fill="var(--glass-strong)"/><rect x="126" y="40" width="70" height="56" rx="10" fill="var(--glass-strong)"/><rect x="238" y="40" width="70" height="56" rx="10" fill="var(--glass-strong)"/>
-            <path d="M84 68 H126 M196 68 H238" stroke-dasharray="4 4"/>
-            <circle cx="160" cy="68" r="0"/>
-            <circle cx="106" cy="68" r="5" fill="var(--accent)" stroke="none"/>
-            <g font-family="var(--mono)" font-size="9.5" fill="var(--ink)" stroke="none" text-anchor="middle">
-              <text x="49" y="64">LAPTOP</text><text x="161" y="64">ipTIME</text><text x="273" y="64">ISP</text>
-            </g>
-            <g font-family="var(--mono)" font-size="8.5" fill="var(--sub)" stroke="none" text-anchor="middle">
-              <text x="49" y="80">.10</text><text x="161" y="80">.1 · NAT</text><text x="273" y="80">public</text>
-              <text x="105" y="118">DHCP</text><text x="217" y="118">GATEWAY</text>
-            </g>
-          </svg>
+  <section class="panel" id="concept">
+    <div class="shead">
+      <div class="ntile"><b>01</b><i></i></div>
+      <div><div class="kicker">개념 · Concept</div><h2>호텔 장면으로 원리 보기</h2><p>단계별 시뮬레이션으로 봉투(패킷)가 어디를 지나가는지 따라가요.</p></div>
+      <a class="more" href="iptime-dhcp-gateway.html">개념 페이지 열기 <i class="arw">→</i></a>
+    </div>
+    <div class="plist">
+      <a class="pcard" href="iptime-dhcp-gateway.html#terms" style="--t:var(--t-sand);--ti:var(--t-sand-ink)">
+        <div class="pthumb">
+          <div class="pt-top"><i></i>Network <b>Lab</b></div>
+          <div class="pt-h">호텔 하나로<br><em>인터넷 읽기</em></div>
+          <div class="pt-s">프런트 · 객실 · 호텔 주소 · 114</div>
+          <div class="pt-by">chapter <b>00</b> · basics</div>
+          <svg class="pt-art" viewBox="0 0 160 130" fill="none" stroke="var(--ti)" stroke-width="1.3" stroke-linejoin="round"><path d="M30 96 L80 70 L130 96 L80 122 Z" fill="var(--glass-strong)"/><path d="M30 46 L80 72 L80 122 L30 96 Z" fill="var(--glass-strong)"/><path d="M80 72 L130 46 L130 96 L80 122 Z" fill="var(--glass)"/><path d="M30 46 L80 20 L130 46 L80 72 Z" fill="var(--glass-strong)"/><path d="M40 60l12 6v12l-12-6z M58 70l12 6v12l-12-6z M40 82l12 6v12l-12-6z M92 76l12-6v12l-12 6z M110 66l12-6v12l-12 6z"/><path d="M58 92l12 6v12l-12-6z" fill="var(--ti)" fill-opacity=".35"/></svg>
         </div>
-        <div class="body">
-          <div class="meta"><b>01</b>개념 · Concept</div>
-          <h3>호텔 장면으로 원리 보기</h3>
-          <p>단계별 시뮬레이션으로 봉투(패킷)가 어디를 지나가는지 따라가요.</p>
-          <ul>
-            <li><span>00</span>기본 용어 · 호텔 장면 1~4부</li>
-            <li><span>01</span>DHCP로 IP 받기</li>
-            <li><span>02</span>게이트웨이로 바깥 연결</li>
-            <li><span>03</span>공유기 추가</li>
-            <li><span>04</span>포트 포워딩</li>
-          </ul>
-          <div class="go">개념 보러 가기 <i>↗</i></div>
+        <div class="pbody">
+          <div class="pmeta"><b>00</b><span class="dash"></span>기본 용어</div>
+          <h3>호텔 장면 1~4부와 기본 용어</h3>
+          <p>공유기·IP·공인 IP·DNS를 호텔 프런트, 객실 번호, 호텔 주소, 114 안내로 바꿔 한 장면에 모아 봐요.</p>
+          <div class="tags"><span class="tag">MAC</span><span class="tag">IP</span><span class="tag">PORT</span><span class="tag">용어집</span></div>
+          <div class="pfoot"><span>배우기 시작 ↗</span><i class="arw">→</i></div>
         </div>
       </a>
-      <a class="card" href="iptime-lab.html">
-        <div class="thumb term" aria-hidden="true">
-          <div><span class="p">C:\&gt;</span> <span class="k">ipconfig /all</span></div>
-          <div>&nbsp;&nbsp;IPv4 주소 . . . . : <span class="v">192.168.0.10</span></div>
-          <div>&nbsp;&nbsp;서브넷 마스크 . . : <span class="k">255.255.255.0</span></div>
-          <div>&nbsp;&nbsp;기본 게이트웨이 . : <span class="v">192.168.0.1</span></div>
-          <div>&nbsp;&nbsp;DNS 서버 . . . . : <span class="k">192.168.0.1</span></div>
+      <a class="pcard" href="iptime-dhcp-gateway.html#dhcp" style="--t:var(--t-mint);--ti:var(--t-mint-ink)">
+        <div class="pthumb">
+          <div class="pt-top"><i></i>Network <b>Lab</b></div>
+          <div class="pt-h">객실 번호는<br><em>프런트가 빌려줘요</em></div>
+          <div class="pt-s">Discover · Offer · Request · ACK</div>
+          <div class="pt-by">chapter <b>01</b> · DHCP</div>
+          <svg class="pt-art" viewBox="0 0 160 120" fill="none" stroke="var(--ti)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="44" height="30" rx="6" fill="var(--glass-strong)"/><rect x="108" y="10" width="44" height="30" rx="6" fill="var(--glass-strong)"/><path d="M30 40v74M130 40v74" stroke-dasharray="3 4" opacity=".6"/><path d="M30 56H126M130 72H34M30 88H126M130 104H34"/><path d="M122 52l4 4-4 4M38 68l-4 4 4 4M122 84l4 4-4 4M38 100l-4 4 4 4"/><g font-family="var(--mono)" font-size="8" fill="var(--ti)" stroke="none"><text x="22" y="28">PC</text><text x="116" y="28">FRONT</text><text x="72" y="52">D</text><text x="72" y="68">O</text><text x="72" y="84">R</text><text x="72" y="100">A</text></g></svg>
         </div>
-        <div class="body">
-          <div class="meta"><b>02</b>실습 · Hands-on</div>
-          <h3>내 노트북으로 확인하기</h3>
-          <p>명령 결과를 붙여 넣으면 그림이 내 실제 값으로 바뀌어요. 붙여 넣은 내용은 브라우저 밖으로 나가지 않아요.</p>
-          <ul>
-            <li><span>01</span>내 객실 확인 · <code>ipconfig /all</code></li>
-            <li><span>02</span>체크아웃 → 체크인 · <code>/release</code> <code>/renew</code></li>
-            <li><span>03</span>114에 물어보기 · <code>nslookup</code></li>
-            <li><span>04</span>바깥 길 따라가기 · <code>tracert</code></li>
-          </ul>
-          <div class="go">실습하러 가기 <i>↗</i></div>
+        <div class="pbody">
+          <div class="pmeta"><b>01</b><span class="dash"></span>DHCP</div>
+          <h3>DHCP로 IP 받기</h3>
+          <p>노트북이 "방 있어요?" 하고 묻고, 프런트가 빈 방 번호와 출구·114 위치를 알려 주는 4단계를 따라가요.</p>
+          <div class="tags"><span class="tag">DORA</span><span class="tag">임대 기간</span><span class="tag">169.254</span></div>
+          <div class="pfoot"><span>배우기 시작 ↗</span><i class="arw">→</i></div>
+        </div>
+      </a>
+      <a class="pcard" href="iptime-dhcp-gateway.html#out" style="--t:var(--t-sky);--ti:var(--t-sky-ink)">
+        <div class="pthumb">
+          <div class="pt-top"><i></i>Network <b>Lab</b></div>
+          <div class="pt-h">바깥으로 나가는 길은<br><em>프런트 하나</em></div>
+          <div class="pt-s">Gateway · NAT · DNS</div>
+          <div class="pt-by">chapter <b>02</b> · gateway</div>
+          <svg class="pt-art" viewBox="0 0 160 120" fill="none" stroke="var(--ti)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="30" width="62" height="74" rx="8" fill="var(--glass-strong)"/><rect x="18" y="44" width="14" height="12" rx="2"/><rect x="40" y="44" width="14" height="12" rx="2"/><rect x="18" y="64" width="14" height="12" rx="2" fill="var(--ti)" fill-opacity=".3"/><rect x="40" y="64" width="14" height="12" rx="2"/><rect x="29" y="84" width="16" height="20" rx="2"/><circle cx="124" cy="62" r="28" fill="var(--glass-strong)"/><ellipse cx="124" cy="62" rx="12" ry="28"/><path d="M96 62h56M100 48h48M100 76h48"/><path d="M68 94 C 84 96, 92 84, 98 76" stroke-dasharray="3 4"/><circle cx="84" cy="92" r="3.5" fill="var(--ti)" stroke="none"/></svg>
+        </div>
+        <div class="pbody">
+          <div class="pmeta"><b>02</b><span class="dash"></span>게이트웨이</div>
+          <h3>게이트웨이로 바깥 연결</h3>
+          <p>OO피자에 주문하려면 봉투가 프런트를 거쳐 호텔 주소(공인 IP)로 바뀌어 나가요. 114에 번지를 묻는 과정도 함께 봐요.</p>
+          <div class="tags"><span class="tag">NAT</span><span class="tag">DNS</span><span class="tag">공인 IP</span></div>
+          <div class="pfoot"><span>배우기 시작 ↗</span><i class="arw">→</i></div>
+        </div>
+      </a>
+      <a class="pcard" href="iptime-dhcp-gateway.html#ext" style="--t:var(--t-lilac);--ti:var(--t-lilac-ink)">
+        <div class="pthumb">
+          <div class="pt-top"><i></i>Network <b>Lab</b></div>
+          <div class="pt-h">별관을 지으면<br><em>프런트가 둘</em></div>
+          <div class="pt-s">Double NAT · AP mode · DHCP 고정 할당</div>
+          <div class="pt-by">chapter <b>03</b> · extend</div>
+          <svg class="pt-art" viewBox="0 0 160 120" fill="none" stroke="var(--ti)" stroke-width="1.3" stroke-linejoin="round"><rect x="4" y="8" width="104" height="104" rx="10" fill="var(--glass-strong)"/><rect x="14" y="18" width="40" height="16" rx="4" fill="var(--ti)" fill-opacity=".2"/><rect x="62" y="54" width="94" height="58" rx="9" fill="var(--glass)" stroke-dasharray="4 3"/><rect x="72" y="64" width="34" height="16" rx="4" fill="var(--ti)" fill-opacity=".2"/><path d="M34 34 V60 H62" stroke-dasharray="2 3"/><g font-family="var(--mono)" font-size="7" fill="var(--ti)" stroke="none"><text x="18" y="29">ipTIME</text><text x="78" y="75">별관</text><text x="12" y="102">0.x</text><text x="72" y="102">1.x</text></g></svg>
+        </div>
+        <div class="pbody">
+          <div class="pmeta"><b>03</b><span class="dash"></span>네트워크 확장</div>
+          <h3>공유기 추가</h3>
+          <p>공유기를 하나 더 달면 호텔 안에 별관이 생겨요. 이중 NAT와 허브(AP) 모드의 차이를 장면으로 비교해요.</p>
+          <div class="tags"><span class="tag">이중 NAT</span><span class="tag">AP 모드</span><span class="tag">고정 할당</span></div>
+          <div class="pfoot"><span>배우기 시작 ↗</span><i class="arw">→</i></div>
+        </div>
+      </a>
+      <a class="pcard" href="iptime-dhcp-gateway.html#pf" style="--t:var(--t-peach);--ti:var(--t-peach-ink)">
+        <div class="pthumb">
+          <div class="pt-top"><i></i>Network <b>Lab</b></div>
+          <div class="pt-h">바깥 손님을<br><em>내 방으로 안내</em></div>
+          <div class="pt-s">40001번 → 10호 · DDNS</div>
+          <div class="pt-by">chapter <b>04</b> · port forward</div>
+          <svg class="pt-art" viewBox="0 0 160 120" fill="none" stroke="var(--ti)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="40" r="10" fill="var(--glass-strong)"/><path d="M12 72 q14 -22 28 0z" fill="var(--glass-strong)"/><rect x="70" y="14" width="82" height="98" rx="10" fill="var(--glass-strong)"/><rect x="82" y="30" width="24" height="18" rx="3"/><rect x="116" y="30" width="24" height="18" rx="3"/><rect x="82" y="58" width="24" height="18" rx="3"/><rect x="116" y="58" width="24" height="18" rx="3" fill="var(--ti)" fill-opacity=".3"/><path d="M42 60 H 112 L 124 66" stroke-dasharray="4 4"/><g font-family="var(--mono)" font-size="8" fill="var(--ti)" stroke="none"><text x="42" y="54">:40001</text><text x="86" y="100">→ 10호</text></g></svg>
+        </div>
+        <div class="pbody">
+          <div class="pmeta"><b>04</b><span class="dash"></span>포트 포워딩</div>
+          <h3>포트 포워딩</h3>
+          <p>호텔 주소 40001번으로 온 손님을 10호로 바로 안내하는 규칙이에요. 외부에서 내 서버에 들어오는 길을 열어요.</p>
+          <div class="tags"><span class="tag">DNAT</span><span class="tag">포트</span><span class="tag">DDNS</span></div>
+          <div class="pfoot"><span>배우기 시작 ↗</span><i class="arw">→</i></div>
         </div>
       </a>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sh"><div class="num">02</div><div><h2>추천 순서</h2><p>처음이라면 이 순서를 추천해요.</p></div></div>
-    <div class="steps">
-      <div class="step"><div class="meta"><span>Step 1</span><span>개념</span></div><b>개념 00–02 · 원리 보기</b><span class="d">IP를 받고 밖으로 나가는 길까지</span></div>
-      <div class="step"><div class="meta"><span>Step 2</span><span>실습</span></div><b>실습 01–04 · 직접 확인</b><span class="d">내 노트북 결과로 같은 그림 그리기</span></div>
-      <div class="step"><div class="meta"><span>Step 3</span><span>개념</span></div><b>개념 03–04 · 확장하기</b><span class="d">공유기 추가 · 포트 포워딩</span></div>
+  <section class="panel" id="lab">
+    <div class="shead">
+      <div class="ntile"><b>02</b><i></i></div>
+      <div><div class="kicker">실습 · Hands-on</div><h2>내 노트북으로 확인하기</h2><p>명령 결과를 붙여 넣으면 그림이 내 실제 값으로 바뀌어요. 붙여 넣은 내용은 브라우저 밖으로 나가지 않아요.</p></div>
+      <a class="more" href="iptime-lab.html">실습 페이지 열기 <i class="arw">→</i></a>
+    </div>
+    <div class="grid2">
+      <a class="gcard" href="iptime-lab.html#cfg" style="--t:var(--t-sky);--ti:var(--t-sky-ink);--tv:#9cc2f5">
+        <div class="gthumb"><div class="term"><div class="bar"><i></i><i></i><i></i><span>cmd</span></div>
+          <div><span class="p">&gt;</span> <span class="k">ipconfig /all</span></div>
+          <div>IPv4 주소 . . . . : <span class="v">192.168.0.10</span></div>
+          <div>기본 게이트웨이 . : <span class="v">192.168.0.1</span></div>
+          <div>DNS 서버 . . . . : <span class="k">192.168.0.1</span></div></div></div>
+        <div class="gbody"><div class="grow"><h3>01 · 내 객실 확인</h3><i class="arw">→</i></div><p>받은 객실 번호, 호텔 번호, 프런트 위치를 그림으로 읽어요.</p><div class="tags"><span class="tag c">ipconfig /all</span></div></div>
+      </a>
+      <a class="gcard" href="iptime-lab.html#renew" style="--t:var(--t-mint);--ti:var(--t-mint-ink);--tv:#8fe0b9">
+        <div class="gthumb"><div class="term"><div class="bar"><i></i><i></i><i></i><span>cmd</span></div>
+          <div><span class="p">&gt;</span> <span class="k">ipconfig /release</span></div>
+          <div><span class="p">&gt;</span> <span class="k">ipconfig /renew</span></div>
+          <div>Discover → Offer → Request → <span class="v">ACK</span></div>
+          <div>IPv4 주소 . . . . : <span class="v">192.168.0.10</span></div></div></div>
+        <div class="gbody"><div class="grow"><h3>02 · 체크아웃 → 체크인</h3><i class="arw">→</i></div><p>열쇠를 반납했다가 다시 받으며 DHCP 4단계를 확인해요.</p><div class="tags"><span class="tag c">/release</span><span class="tag c">/renew</span></div></div>
+      </a>
+      <a class="gcard" href="iptime-lab.html#dns" style="--t:var(--t-teal);--ti:var(--t-teal-ink);--tv:#86dbe2">
+        <div class="gthumb"><div class="term"><div class="bar"><i></i><i></i><i></i><span>cmd</span></div>
+          <div><span class="p">&gt;</span> <span class="k">nslookup google.com</span></div>
+          <div>서버: <span class="k">UnKnown</span> · 192.168.0.1</div>
+          <div>권한 없는 응답:</div>
+          <div>Addresses: <span class="v">142.250.196.110</span></div></div></div>
+        <div class="gbody"><div class="grow"><h3>03 · 114에 물어보기</h3><i class="arw">→</i></div><p>가게 이름(도메인)을 말하면 114(DNS)가 번지(IP)를 알려 줘요.</p><div class="tags"><span class="tag c">nslookup</span></div></div>
+      </a>
+      <a class="gcard" href="iptime-lab.html#trace" style="--t:var(--t-lilac);--ti:var(--t-lilac-ink);--tv:#c3b6ff">
+        <div class="gthumb"><div class="term"><div class="bar"><i></i><i></i><i></i><span>cmd</span></div>
+          <div><span class="p">&gt;</span> <span class="k">tracert -d google.com</span></div>
+          <div>&nbsp;1  &lt;1 ms  <span class="v">192.168.0.1</span></div>
+          <div>&nbsp;2   3 ms  10.12.0.1</div>
+          <div>&nbsp;7  34 ms  <span class="v">142.250.212.1</span></div></div></div>
+        <div class="gbody"><div class="grow"><h3>04 · 바깥 길 따라가기</h3><i class="arw">→</i></div><p>봉투가 OO피자까지 어떤 우체국·집중국을 몇 번 거치는지 봐요.</p><div class="tags"><span class="tag c">tracert</span></div></div>
+      </a>
     </div>
   </section>
 
-  <footer class="foot">
-    <span>Windows 기준 명령어 · 203.0.113.x / 198.51.100.x는 문서용 예약 주소</span>
-    <span>Pretendard · Geist Mono (OFL) · <a href="../">jo._.on</a></span>
-  </footer>
+  <section class="panel" id="route">
+    <div class="shead">
+      <div class="ntile"><b>03</b><i></i></div>
+      <div><div class="kicker">순서 · Route</div><h2>이렇게 진행해요</h2><p>처음이라면 개념 → 실습 → 개념 확장 순서를 추천해요.</p></div>
+    </div>
+    <div class="route">
+      <div class="rcard" style="--t:var(--t-mint);--ti:var(--t-mint-ink)"><div class="lab"><span class="ic">1</span>개념 00–02</div><h3>IP를 받고 밖으로 나가는 길까지</h3><p>호텔 장면과 DHCP·게이트웨이 시뮬레이션으로 원리를 먼저 봐요.</p></div>
+      <div class="rcard" style="--t:var(--t-sky);--ti:var(--t-sky-ink)"><div class="lab"><span class="ic">2</span>실습 01–04</div><h3>내 노트북 결과로 같은 그림 그리기</h3><p>명령 결과를 붙여 넣으면 샘플과 달라진 곳이 노란색으로 보여요.</p></div>
+      <div class="rcard" style="--t:var(--t-peach);--ti:var(--t-peach-ink)"><div class="lab"><span class="ic">3</span>개념 03–04</div><h3>공유기 추가와 포트 포워딩</h3><p>집 네트워크를 넓히고, 바깥에서 내 방으로 들어오는 길을 열어요.</p></div>
+    </div>
+    <div class="ctarow">
+      <a class="btn" href="iptime-dhcp-gateway.html"><i class="arw">→</i>개념부터 시작하기</a>
+      <a class="btn" href="iptime-lab.html"><i class="arw">→</i>실습 바로 가기</a>
+    </div>
+  </section>
+
+  <div class="dockwrap">
+    <span class="kicker">둘러보기</span>
+    <nav class="dock">
+      <a class="on" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+      <a href="iptime-dhcp-gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>개념</a>
+      <a href="iptime-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>실습</a>
+      <a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>jo._.on</a>
+    </nav>
+  </div>
+  <div class="fcards">
+    <div class="fcard"><span><b>© 2026 Joon · Network Lab</b>Windows 기준 명령어 · 203.0.113.x / 198.51.100.x는 문서용 예약 주소</span></div>
+    <div class="fcard"><span>Pretendard · Geist Mono (OFL)</span>
+      <div class="social">
+        <a href="https://github.com/jo-onn" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/jo-on/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://jhklee-coder.tistory.com/" aria-label="Blog (Tistory)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+        <a href="mailto:leejoon2067@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+      </div>
+    </div>
+  </div>
 </div>
+<script>
+document.querySelector('.themebtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('nl-theme',r.dataset.theme)}catch(e){}};
+const navs=[...document.querySelectorAll('.pillnav a')];const secs=navs.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
 </body>
 </html>

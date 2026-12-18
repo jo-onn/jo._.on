@@ -2284,7 +2284,8 @@ function setScene(k,step=0){
     if(e.key==='ArrowLeft'){ stop(); go(cur-1,false); }
   });
   document.fonts && document.fonts.ready.then(()=>{ if(scene!=='terms') go(cur,false); });
-  setScene('terms');
+  const h0=location.hash.slice(1); setScene(SC[h0]?h0:'terms');
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(SC[h]) setScene(h);});
 })();
 </script>
 </body>
