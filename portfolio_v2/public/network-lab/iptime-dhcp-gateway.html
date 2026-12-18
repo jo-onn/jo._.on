@@ -540,7 +540,11 @@ pre{background:var(--term);color:var(--term-ink);border:0;border-radius:12px}
 #glossary{flex:1;min-height:0;overflow:auto;padding:0 4px 8px 0}
 .lh h1{font-size:clamp(22px,1.9vw,32px)}
 .hdr .glbtn{margin:0 4px 0 0;height:36px}
-@media (max-width:1000px){.appmain{overflow:visible}#sim{display:block}.simwrap{grid-template-columns:minmax(0,1fr)!important}.simmain>.spanel{overflow:visible}.stage{flex:none}#svg{height:auto!important}#glossary{overflow:visible}.rcol{overflow:visible}}
+/* 기본 용어 장면: 화면 높이에 맞춰 축소 */
+#glossary>.spanel{height:100%;display:flex;flex-direction:column;min-height:420px;overflow:hidden}
+#glossary .hv{flex:1;min-height:0;display:flex;flex-direction:column}
+#hvSvg{flex:1 1 0;min-height:220px;height:auto;width:auto;max-width:100%;aspect-ratio:1000/446;align-self:center}
+@media (max-width:1000px){.appmain{overflow:visible}#sim{display:block}.simwrap{grid-template-columns:minmax(0,1fr)!important}.simmain>.spanel{overflow:visible}.stage{flex:none}#svg{height:auto!important}#glossary{overflow:visible}.rcol{overflow:visible}#glossary>.spanel{height:auto;min-height:0;overflow:visible}#hvSvg{flex:none;height:auto;width:100%;min-height:0}}
 </style>
 </head>
 <body class="app" data-tint="sand">
