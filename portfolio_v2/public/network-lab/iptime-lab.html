@@ -737,7 +737,11 @@ function drawHotel2(holder,r,changed,stepIdx,shownKeys,curKey){
   road('M412 248 L590 338',auto);
   if(auto) txt(svg,500,284,'×',{fs:28,fw:700,fill:'var(--bad)'});
   road('M650 322 L706 210',false);
-  if(show('dns')) svg.appendChild(S('path',{d:'M404 222 C 480 160, 600 150, 690 160',class:'wire dot','data-k':'dns'}));
+  // 움직임: 도로·Wi-Fi 선을 따라, 사물 아래 층에서 (공유기·건물을 지날 땐 뒤로 숨어요)
+  const W1='196 300 L318 238', R1='412 248 L590 338', R2='650 322 L706 210';
+  const FL={ip:[`M318 238 L196 300`,{label:'IP'}],dhcp:[`M318 238 L196 300`,{label:'IP'}],mac:[`M${W1}`,{}],
+    gw:[`M${W1} L${R1}`,{dur:2.2}],dns:[`M${W1} L${R1} L${R2}`,{dur:2.8}]};
+  if(FL[curKey]) flow(svg,FL[curKey][0],FL[curKey][1]);
   // 사물
   const nL=grp(svg,'n-ip','nd'); isoObj(nL,'laptop',150,300,2.6,{off:auto,ring:curKey==='ip'||curKey==='mac'||curKey==='lease'}); cap(nL,150,372,'나 · 내 노트북',null);
   const nR=grp(svg,'n-gw','nd'); isoObj(nR,'iptime',362,226,2.3,{off:auto,ring:curKey==='gw'||curKey==='dhcp'||curKey==='dns'});
@@ -763,8 +767,6 @@ function drawHotel2(holder,r,changed,stepIdx,shownKeys,curKey){
     P.push(['lease',G]); }
   if(show('mac')){ const p=pill(svg,236,398,'얼굴',r.mac?maskMac2(r.mac):'—',{k:'mac'}); lead(p.G,250,398,196,330); P.push(['mac',p.G,250+p.w-38,402]); }
   // 움직임
-  const FL={ip:['M362 240 L150 300',{label:'IP'}],gw:['M150 296 L362 236 L628 322',{}],dhcp:['M362 240 L150 300',{label:'IP'}],dns:['M362 226 C 480 160, 600 150, 718 160',{}],mac:['M150 296 L362 236',{}]};
-  if(FL[curKey]) flow(svg,FL[curKey][0],FL[curKey][1]);
   const RP={ip:[150,330],mac:[150,330],lease:[150,330],gw:[362,252],dhcp:[362,252],dns:[726,198],mask:null};
   if(RP[curKey]) rings(svg,RP[curKey][0],RP[curKey][1],70,2,26);
   if(curKey==='mask') svg.querySelector('.zone.lan')?.classList.add('glowz');
